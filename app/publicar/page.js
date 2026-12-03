@@ -81,7 +81,7 @@ function PublicarFormulario() {
               destaque más. */}
           <div className="flex items-start gap-2 rounded-lg bg-red-50 px-3 py-2">
             <span className="text-sm font-semibold text-red-700">
-              Recuerda revisar los nombres antes de empezar la sesión en el apartado "Mis sesiones publicadas", para
+              Recuerda revisar los nombres antes de empezar la sesión en el apartado "Mis publicaciones", para
               confirmar que todos los asistentes han reservado.
             </span>
           </div>

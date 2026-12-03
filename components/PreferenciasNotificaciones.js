@@ -18,7 +18,7 @@ const CATEGORIAS_PARTICIPANTE = [
   { clave: 'recordatorio_2h',  etiqueta: 'Recordatorio 2 horas antes' },
   { clave: 'solicitud_valoracion', etiqueta: 'Solicitud de valoración tras la sesión', ayuda: 'Solo desactiva la notificación push: el aviso seguirá apareciendo en la campana.' },
   { clave: 'avisos_plazas',        etiqueta: 'Aviso cuando se libera una plaza en una sesión completa', ayuda: 'Solo desactiva la notificación push: el aviso seguirá apareciendo en la campana.' },
-  { clave: 'avisos_organizador',   etiqueta: 'Avisos del organizador de mis sesiones', ayuda: 'Solo desactiva la notificación push: los avisos seguirán en la campana y en la ficha de la sesión.' },
+  { clave: 'avisos_organizador',   etiqueta: 'Avisos del organizador en mis sesiones reservadas', ayuda: 'Solo desactiva la notificación push: los avisos seguirán en la campana y en la ficha de la sesión.' },
   { clave: 'bonos_cliente',        etiqueta: 'Aceptación, rechazo y asignación de bonos', ayuda: 'Avisarme cuando se resuelva mi solicitud, caduque o me asignen un bono. Solo desactiva el push.' },
 ]
 const CATEGORIAS_ORGANIZADOR = [

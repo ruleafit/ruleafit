@@ -263,7 +263,7 @@ export default function FormularioEditarClase({ id, clase }) {
           ))}
         </ul>
         <button type="button" onClick={() => router.push('/mis-clases')} className={`${botonPrimarioClass} mt-4`}>
-          Volver a Mis sesiones
+          Volver a Mis publicaciones
         </button>
       </div>
     )

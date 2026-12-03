@@ -21,7 +21,7 @@ import {
 export const ACCESOS = [
   { href: '/clases', label: 'Explora y reserva', Icono: Dumbbell, variante: 'participante' },
   { href: '/mis-reservas', label: 'Mis reservas', Icono: CalendarCheck, variante: 'participante' },
-  { href: '/mis-clases', label: 'Mis sesiones publicadas', Icono: ClipboardList, variante: 'organizador' },
+  { href: '/mis-clases', label: 'Mis publicaciones', Icono: ClipboardList, variante: 'organizador' },
   { href: '/publicar', label: 'Publicar sesión', Icono: Whistle, variante: 'organizador' },
   { href: '/entrenadores', label: 'Ruleros', Icono: UserRoundSearch, variante: 'ambos' },
   { href: '/cuenta', label: 'Mi cuenta', Icono: CircleUserRound, variante: 'ambos' },

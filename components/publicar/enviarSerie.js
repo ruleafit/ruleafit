@@ -113,7 +113,7 @@ export async function publicarSerie(c, previa, setMensaje) {
   }
 
   const n = respuesta?.creadas ?? sesiones.length
-  setMensaje(`${n} ${n === 1 ? 'sesión publicada' : 'sesiones publicadas'} correctamente. Puedes gestionarlas en «Mis sesiones publicadas».`)
+  setMensaje(`${n} ${n === 1 ? 'sesión publicada' : 'sesiones publicadas'} correctamente. Puedes gestionarlas en «Mis publicaciones».`)
   if (typeof window !== 'undefined') window.dispatchEvent(new Event('primera-accion'))
   c.reiniciarTrasPublicar()
 }
