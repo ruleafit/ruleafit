@@ -2,6 +2,10 @@
 
 Última actualización: 23 noviembre 2026
 
+## Bonos en efectivo (3 diciembre 2026) — publicado
+- Solicitar, confirmar, rechazar y asignar bonos pagados fuera de la web, con caducidad a 7 días y avisos. `sql/118_bonos_efectivo_produccion.sql` aplicado y verificado en producción. No activa pagos online. Cron de caducidad sin instalar (las solicitudes caducan al consultarlas).
+- Sin probar: reservar con un bono en efectivo, caducidad real, push en móvil y preferencias tras cerrar sesión.
+
 ## Verificaciones de perfil (27 noviembre 2026) — rama feat/verificaciones-perfil
 Hecho:
 - Insignias «Identidad verificada», «Centro verificado» y «Titulación declarada/acreditada» (sql/110-112), independientes de los pagos. Identidad y centro se comprueban automáticamente (lectura local, casos dudosos a mano); los documentos solo los ve el administrador. Cola en /admin/verificaciones y denuncias de titulaciones en /admin/denuncias.

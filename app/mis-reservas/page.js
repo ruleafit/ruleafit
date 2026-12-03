@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import BonosComprados from '../../components/BonosComprados'
 import useMisReservas from '../../components/mis-reservas/useMisReservas'
 import CabeceraMisReservas from '../../components/mis-reservas/CabeceraMisReservas'
@@ -10,6 +10,10 @@ import ListaMisReservas from '../../components/mis-reservas/ListaMisReservas'
 export default function MisReservasPage() {
   const m = useMisReservas()
   const [pestana, setPestana] = useState('reservas')
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('pestana') === 'bonos') setPestana('bonos')
+  }, [])
 
   if (m.cargando) {
     return (

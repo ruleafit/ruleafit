@@ -1,8 +1,9 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Gift } from 'lucide-react'
 import { supabase } from '../../lib/supabaseClient'
+import SolicitarEfectivo from '../bonos/SolicitarEfectivo'
 
 function formatearFechaLimite(plazoDias) {
   const fecha = new Date()
@@ -14,6 +15,13 @@ export default function BonosEntrenador({ perfil, bonos, usuarioActual }) {
   const [adquiriendoId, setAdquiriendoId] = useState(null)
   const [mensajeBono, setMensajeBono] = useState('')
   const [errorBono, setErrorBono] = useState('')
+
+  // Bonos que admiten solicitud en efectivo (sql/118). null = aún sin saber o función no disponible.
+  const [enEfectivo, setEnEfectivo] = useState(null)
+  useEffect(() => {
+    if (!usuarioActual || !perfil?.id) return
+    supabase.rpc('bonos_en_efectivo', { p_trainer: perfil.id }).then(({ data, error }) => setEnEfectivo(error ? null : data || []))
+  }, [usuarioActual?.id, perfil?.id])
 
   async function handleAdquirirBono(bono) {
     if (!usuarioActual) {
@@ -80,7 +88,8 @@ export default function BonosEntrenador({ perfil, bonos, usuarioActual }) {
               {bono.descripcion && <p className="mt-1 text-sm text-[#1F2400]">{bono.descripcion}</p>}
             </div>
 
-            {usuarioActual && usuarioActual.id !== perfil.id && (
+            {usuarioActual && usuarioActual.id !== perfil.id && enEfectivo?.includes(bono.id) && <SolicitarEfectivo bono={bono} />}
+            {usuarioActual && usuarioActual.id !== perfil.id && (!enEfectivo || Number(bono.precio) <= 0) && (
               <button
                 type="button"
                 onClick={() => handleAdquirirBono(bono)}

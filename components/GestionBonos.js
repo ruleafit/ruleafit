@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { CircleAlert, Gift, Plus, Users } from 'lucide-react'
 import { supabase } from '../lib/supabaseClient'
+import EfectivoOrganizador from './bonos/EfectivoOrganizador'
 
 const inputClass =
   'block w-full rounded-lg border border-[#E2E6CF] bg-white px-3 py-2 text-sm text-[#1F2400] placeholder:text-[#6B7355] transition-colors focus:border-[#B5E600] focus:outline-none focus:ring-2 focus:ring-[#B5E600]'
@@ -56,6 +57,20 @@ export default function GestionBonos({ usuario }) {
   const [descripcion, setDescripcion] = useState('')
   const [creando, setCreando] = useState(false)
   const [errorCrear, setErrorCrear] = useState('')
+  const [efectivo, setEfectivo] = useState(null) // solicitudes y asignaciones (sql/118); null = no disponible
+  const [bonoPedido, setBonoPedido] = useState('') // viene de la notificación de una solicitud
+
+  async function cargarEfectivo() {
+    const { data, error } = await supabase.rpc('solicitudes_de_mis_bonos')
+    setEfectivo(error ? null : data || [])
+  }
+
+  // Tras asignar o confirmar: sin el «Cargando», para no cerrar el panel abierto.
+  async function refrescar() {
+    const { data, error } = await supabase.rpc('compradores_de_mis_bonos')
+    if (!error) setBonos(agruparPorBono(data || []))
+    await cargarEfectivo()
+  }
 
   async function cargarBonos() {
     setCargando(true)
@@ -67,10 +82,12 @@ export default function GestionBonos({ usuario }) {
     }
     setBonos(agruparPorBono(data || []))
     setError('')
+    await cargarEfectivo()
     setCargando(false)
   }
 
   useEffect(() => {
+    setBonoPedido(new URLSearchParams(window.location.search).get('solicitudes') || '')
     cargarBonos()
   }, [])
 
@@ -302,6 +319,10 @@ export default function GestionBonos({ usuario }) {
                   {bono.activo ? 'Activo · desactivar' : 'Desactivado · reactivar'}
                 </button>
               </div>
+
+              {efectivo && (
+                <EfectivoOrganizador bono={bono} operaciones={efectivo} abrirSolicitudes={bonoPedido === bono.bono_id} onHecho={refrescar} />
+              )}
 
               <div className="mt-4 border-t border-[#E2E6CF] pt-4">
                 <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[#6B7355]">
