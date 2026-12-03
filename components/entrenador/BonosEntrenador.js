@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Gift } from 'lucide-react'
 import CompraBono from './CompraBono'
+import SolicitarEfectivo from '../bonos/SolicitarEfectivo'
 import { supabase } from '../../lib/supabaseClient'
 import { PAGOS_VISIBLES } from '../../lib/pagosVisibles'
 
@@ -23,7 +24,13 @@ export default function BonosEntrenador({ perfil, bonos, usuarioActual }) {
     if (!PAGOS_VISIBLES || !perfil?.id) return
     supabase.rpc('bonos_a_la_venta', { p_trainer: perfil.id }).then(({ data }) => setALaVenta(data || []))
   }, [perfil?.id])
-  const visibles = PAGOS_VISIBLES ? bonos.filter((b) => aLaVenta.includes(b.id)) : bonos
+  // Bonos que admiten solicitud en efectivo (sql/118). null = aún sin saber o función no disponible.
+  const [enEfectivo, setEnEfectivo] = useState(null)
+  useEffect(() => {
+    if (!usuarioActual || !perfil?.id) return
+    supabase.rpc('bonos_en_efectivo', { p_trainer: perfil.id }).then(({ data, error }) => setEnEfectivo(error ? null : data || []))
+  }, [usuarioActual?.id, perfil?.id])
+  const visibles = PAGOS_VISIBLES ? bonos.filter((b) => aLaVenta.includes(b.id) || enEfectivo?.includes(b.id)) : bonos
 
   async function handleAdquirirBono(bono) {
     if (!usuarioActual) {
@@ -95,8 +102,9 @@ export default function BonosEntrenador({ perfil, bonos, usuarioActual }) {
                 Inicia sesión para comprar
               </Link>
             )}
-            {PAGOS_VISIBLES && usuarioActual && usuarioActual.id !== perfil.id && <CompraBono bono={bono} />}
-            {!PAGOS_VISIBLES && usuarioActual && usuarioActual.id !== perfil.id && (
+            {PAGOS_VISIBLES && usuarioActual && usuarioActual.id !== perfil.id && aLaVenta.includes(bono.id) && <CompraBono bono={bono} />}
+            {usuarioActual && usuarioActual.id !== perfil.id && enEfectivo?.includes(bono.id) && <SolicitarEfectivo bono={bono} />}
+            {!PAGOS_VISIBLES && usuarioActual && usuarioActual.id !== perfil.id && (!enEfectivo || Number(bono.precio) <= 0) && (
               <button
                 type="button"
                 onClick={() => handleAdquirirBono(bono)}

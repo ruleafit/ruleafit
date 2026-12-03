@@ -113,7 +113,7 @@ y emisión (bloqueada hasta el asesor).
 6. Textos legales. **Borradores actualizados** (28/11) en `legal/borradores/`, sin publicar, con 24 preguntas en
    `preguntas-asesor.md`. Falta la revisión del gestor y del jurista.
 7. Alertas y contracargos. **Hecho** (28/11): `sql/117`, `/admin/contracargos` y
-   `/api/health/procesos`. SQL aplicado en pruebas; falta probar en Preview. Los crons de producción y el
+   `/api/health/procesos`. Probado en Preview el 28/11 (anotar, ganado y perdido); sin ver parcial, bono ni transferencia pendiente. Los crons de producción y el
    monitor externo se activan al desplegar (checklist de las reglas).
 
 Lo que dependa del asesor (IVA, IRPF, formato de facturas) se deja configurable y marcado.
@@ -173,3 +173,6 @@ SQL `096`, `098`–`109` y `113` con los pagos apagados, publicar la web, variab
   `components/**/*.test.js`.
 - `npm run build` antes de proponer un commit con cambios de código.
 - SQL: se prueba en local con PGlite desde archivos temporales; en pruebas, `sql/pruebas/` (nada de ahí en producción).
+
+## Bonos en efectivo (3/12/2026)
+Hecho en local en la rama `claude/project-thread-ggwdxl` (desde `feat/pagos-mejoras`), subida a esa rama; no está en `main`. `sql/118` aplicado y verificado solo en la base de pruebas; cron opcional sin instalar. Probado en local contra pruebas con dos cuentas: solicitar, confirmar, rechazar, asignar, aviso de solicitud pendiente, cancelar y campana. Falta: reservar con un bono en efectivo, caducidad real, push en móvil, preferencias tras cerrar sesión y revisarlo en Preview.

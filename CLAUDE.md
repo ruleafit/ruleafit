@@ -98,3 +98,4 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+- Bonos en efectivo (sql/118, `components/bonos/*`, `lib/bonosEfectivo.js`): las solicitudes viven en `bonos_efectivo` (nunca en `bonos_clientes` hasta declarar el cobro) y todo va por sus RPC; `adquirir_bono` solo regala bonos de precio 0. 118 redefine `generar_notificacion` (no reejecutar 092 después). Reglas: apartado 13 de `docs/REGLAS_PAGOS_RULEAFIT.md`.

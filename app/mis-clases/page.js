@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import GestionBonos from '../../components/GestionBonos'
 import useMisClases from '../../components/mis-clases/useMisClases'
 import CabeceraMisClases from '../../components/mis-clases/CabeceraMisClases'
@@ -10,6 +10,10 @@ import ListaMisClases from '../../components/mis-clases/ListaMisClases'
 export default function MisClasesPage() {
   const m = useMisClases()
   const [pestana, setPestana] = useState('sesiones')
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('pestana') === 'bonos') setPestana('bonos')
+  }, [])
 
   if (m.cargandoSesion || m.cargandoDatos) {
     return (

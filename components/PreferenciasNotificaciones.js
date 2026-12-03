@@ -19,6 +19,7 @@ const CATEGORIAS_PARTICIPANTE = [
   { clave: 'solicitud_valoracion', etiqueta: 'Solicitud de valoración tras la sesión', ayuda: 'Solo desactiva la notificación push: el aviso seguirá apareciendo en la campana.' },
   { clave: 'avisos_plazas',        etiqueta: 'Aviso cuando se libera una plaza en una sesión completa', ayuda: 'Solo desactiva la notificación push: el aviso seguirá apareciendo en la campana.' },
   { clave: 'avisos_organizador',   etiqueta: 'Avisos del organizador de mis sesiones', ayuda: 'Solo desactiva la notificación push: los avisos seguirán en la campana y en la ficha de la sesión.' },
+  { clave: 'bonos_cliente',        etiqueta: 'Aceptación, rechazo y asignación de bonos', ayuda: 'Avisarme cuando se resuelva mi solicitud, caduque o me asignen un bono. Solo desactiva el push.' },
 ]
 const CATEGORIAS_ORGANIZADOR = [
   { clave: 'recordatorio_24h_entrenador',   etiqueta: 'Recordatorio 24 horas antes' },
@@ -26,6 +27,7 @@ const CATEGORIAS_ORGANIZADOR = [
   { clave: 'recordatorio_2h_entrenador',    etiqueta: 'Recordatorio 2 horas antes' },
   { clave: 'recordatorio_10min_entrenador', etiqueta: 'Recordatorio revisión de nombres (10-5 minutos antes)' },
   { clave: 'plazas_agotadas',               etiqueta: 'Aviso cuando mi sesión se llena' },
+  { clave: 'bonos_solicitudes',             etiqueta: 'Solicitudes de bonos en efectivo', ayuda: 'Avisarme cuando un cliente solicite un bono para pagar en efectivo. Solo desactiva el push.' },
 ]
 const TODAS_LAS_CATEGORIAS = [...CATEGORIAS_PARTICIPANTE, ...CATEGORIAS_ORGANIZADOR]
 
@@ -136,7 +138,10 @@ export default function PreferenciasNotificaciones({ usuarioActual, pushActivada
           <h4 className="text-xs font-semibold uppercase tracking-wide text-[#6B7355]">Como entrenador / organizador</h4>
           {CATEGORIAS_ORGANIZADOR.map((cat) => (
             <div key={cat.clave} className="flex items-center justify-between gap-4">
-              <span className="text-sm text-[#162318]">{cat.etiqueta}</span>
+              <span className="min-w-0">
+                <span className="block text-sm text-[#162318]">{cat.etiqueta}</span>
+                {cat.ayuda && <span className="block text-xs text-[#6B7355]">{cat.ayuda}</span>}
+              </span>
               <button
                 onClick={() => alternar(cat.clave)}
                 disabled={guardando === cat.clave || !pushActivadas}

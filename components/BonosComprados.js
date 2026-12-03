@@ -6,6 +6,7 @@ import { CircleAlert, Gift } from 'lucide-react'
 import { supabase } from '../lib/supabaseClient'
 import { PAGOS_VISIBLES } from '../lib/pagosVisibles'
 import EstadoBonoComprado from './bonos/EstadoBonoComprado'
+import SolicitudesCliente from './bonos/SolicitudesCliente'
 
 function formatearFecha(fechaIso) {
   if (!fechaIso) return ''
@@ -20,7 +21,12 @@ export default function BonosComprados({ onReclamar }) {
   const [recienPagado, setRecienPagado] = useState(false)
   const [sinSesiones, setSinSesiones] = useState({}) // bonos sin ninguna sesión que los admita (sql/113)
 
+  const [efectivo, setEfectivo] = useState({ solicitudes: [], en_efectivo: [] }) // sql/118
+  const [destacado, setDestacado] = useState('')
+
   async function cargar() {
+    const { data: enEfectivo } = await supabase.rpc('mis_solicitudes_bono')
+    if (enEfectivo) setEfectivo(enEfectivo)
     const { data, error } = await supabase.rpc('mis_bonos_comprados')
     if (error) {
       setError(error.message)
@@ -38,7 +44,9 @@ export default function BonosComprados({ onReclamar }) {
   }
 
   useEffect(() => {
-    setRecienPagado(new URLSearchParams(window.location.search).get('pago') === 'ok')
+    const parametros = new URLSearchParams(window.location.search)
+    setRecienPagado(parametros.get('pago') === 'ok')
+    setDestacado(parametros.get('bono') || '')
     cargar()
   }, [])
 
@@ -55,12 +63,12 @@ export default function BonosComprados({ onReclamar }) {
     )
   }
 
-  if (bonos.length === 0) {
+  if (bonos.length === 0 && efectivo.solicitudes.length === 0) {
     return (
       <div className="flex flex-col items-center gap-3 corte-card border border-dashed border-[#E2E6CF] px-6 py-10 text-center">
         <Gift className="h-8 w-8 text-[#B5E600]" strokeWidth={1.75} />
         <p className="text-sm text-[#6B7355]">
-          Todavía no has comprado ningún bono. Búscalos en el perfil del entrenador con el que quieras entrenar.
+          Todavía no tienes ningún bono. Búscalos en el perfil del entrenador con el que quieras entrenar.
         </p>
       </div>
     )
@@ -73,6 +81,7 @@ export default function BonosComprados({ onReclamar }) {
           Pago recibido. Tu bono ya está en la lista; si no lo ves, recarga en unos segundos.
         </p>
       )}
+      <SolicitudesCliente solicitudes={efectivo.solicitudes} onHecho={cargar} />
       {bonos.map((bono) => {
         const estado = estados[bono.bono_cliente_id]
         const caducado = !estado?.anulado && new Date(bono.fecha_fin) < new Date()
@@ -86,7 +95,7 @@ export default function BonosComprados({ onReclamar }) {
             key={bono.bono_cliente_id}
             className={`corte-card border p-5 ${
               caducado ? 'border-red-200 bg-red-50' : 'border-[#E2E6CF] bg-white'
-            }`}
+            } ${destacado === bono.bono_cliente_id ? 'ring-2 ring-[#B5E600]' : ''}`}
           >
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
@@ -103,6 +112,7 @@ export default function BonosComprados({ onReclamar }) {
                   {ilimitado ? 'Sesiones ilimitadas' : `${bono.numero_sesiones} sesiones`}
                 </h3>
                 {bono.descripcion && <p className="mt-1 text-sm text-[#1F2400]">{bono.descripcion}</p>}
+                {efectivo.en_efectivo.includes(bono.bono_cliente_id) && <p className="mt-1 text-xs text-[#6B7355]">Pagado en efectivo</p>}
               </div>
               {estado?.anulado && (
                 <span className="shrink-0 corte-tag border border-zinc-300 bg-white px-2.5 py-1 text-xs font-semibold text-zinc-600">
@@ -138,7 +148,7 @@ export default function BonosComprados({ onReclamar }) {
             <p className={`mt-3 text-xs ${caducado ? 'text-red-500' : 'text-[#6B7355]'}`}>
               {estado?.anulado
                 ? `Anulado el ${formatearFecha(bono.fecha_fin)}`
-                : estado?.sin_caducidad
+                : estado?.sin_caducidad || new Date(bono.fecha_fin).getFullYear() >= 9000
                   ? 'Sin caducidad'
                   : `${caducado ? 'Caducó' : 'Caduca'} el ${formatearFecha(bono.fecha_fin)}`}
             </p>

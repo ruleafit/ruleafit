@@ -288,3 +288,17 @@ sesión ni por plazas ocupadas**: la comisión se fija en cada cobro al crearlo.
 nada, y en el Preview): quien canjea bono y quien paga ocupan plaza; el canje no crea cobro ni mueve la bolsa; cada pago
 suelto lleva su 10 %; `/mis-ingresos` muestra un apunte por cobro; al cancelar, se devuelve a quien pagó y el bono
 recupera el uso.
+
+## 13. Bonos pagados en efectivo (`sql/118`; aprobado por el titular el 3/12/2026; sin publicar)
+
+| Tema | Regla |
+|---|---|
+| Vías | Solicitud del alumno («Pagar en efectivo») o asignación directa desde un bono propio a un usuario registrado |
+| Activación | Solo cuando quien organiza declara que ha cobrado. Ruleafit no verifica el dinero |
+| Caducidad de la solicitud | 168 h desde su creación; la valida el servidor. No cambia la vigencia del bono activado |
+| Uso | El mismo bono de siempre (`bonos_clientes`): sesiones, bonos admitidos, gratuitas, cancelaciones |
+| Bonos con precio | Ya no se pueden «Adquirir» gratis |
+| Dinero | Sin cobro, comisión, bolsa, liquidación, factura ni devolución de Ruleafit |
+| Con pagos online activos | Se puede seguir vendiendo en efectivo, pero exige Plan Pro |
+| Sin devolución automática | Anular, bloquear o quedarse sin sesiones no genera devolución: se resuelve entre ambos |
+| Registro | `bonos_efectivo`: foto de precio, sesiones, método, vía y quién declaró el cobro. Se conserva al borrar la cuenta (pendiente de revisión jurídica) |
