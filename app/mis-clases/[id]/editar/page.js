@@ -48,7 +48,7 @@ export default function EditarClasePage() {
             href="/mis-clases"
             className="mt-4 inline-flex h-10 items-center justify-center corte-btn bg-[#B5E600] px-6 text-sm font-bold text-[#1F2400] transition hover:bg-[#a3d100]"
           >
-            Volver a Mis sesiones
+            Volver a Mis publicaciones
           </Link>
         </div>
       </div>

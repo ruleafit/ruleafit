@@ -13,7 +13,7 @@ export default function PestanasMisReservas({ pestana, onCambiar }) {
         onClick={() => onCambiar('reservas')}
         className={pestana === 'reservas' ? clasePestanaActiva : clasePestanaInactiva}
       >
-        Reservas
+        Sesiones
       </button>
       <button
         type="button"

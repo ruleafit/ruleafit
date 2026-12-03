@@ -32,7 +32,7 @@ const botonPrimarioClass =
 const DESTINOS_VOLVER = {
   clases: { href: '/clases', label: '← Sesiones' },
   'mis-reservas': { href: '/mis-reservas', label: '← Mis reservas' },
-  'mis-clases': { href: '/mis-clases', label: '← Mis sesiones' },
+  'mis-clases': { href: '/mis-clases', label: '← Mis publicaciones' },
 }
 const DESTINO_VOLVER_POR_DEFECTO = DESTINOS_VOLVER.clases
 
