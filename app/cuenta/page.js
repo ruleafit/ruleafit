@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { History, User, ChartColumn, Lock, Bell, Share2 } from 'lucide-react'
+import { History, User, ChartColumn, Lock, Bell, Share2, Receipt } from 'lucide-react'
 import EnlacePro from '../../components/cuenta/EnlacePro'
 import { supabase } from '../../lib/supabaseClient'
 import { calcularNivel, calcularRango } from '../../lib/niveles'
@@ -20,6 +20,7 @@ import AvisosPlazas from '../../components/cuenta/AvisosPlazas'
 import CompartirYCrecer from '../../components/cuenta/CompartirYCrecer'
 import { BadgeCheck } from 'lucide-react'
 import BloqueVerificacion from '../../components/verificaciones/BloqueVerificacion'
+import { PAGOS_VISIBLES } from '../../lib/pagosVisibles'
 
 export default function CuentaPage() {
   const datos = useDatosCuenta()
@@ -84,11 +85,14 @@ export default function CuentaPage() {
 
           <PrivacidadParticipante usuario={usuario} />
 
-          <PerfilFiscal usuario={usuario} />
-
           <EnlacePro />
-
         </BloqueDesplegable>
+
+        {PAGOS_VISIBLES && (
+          <BloqueDesplegable id="datos-fiscales" titulo="Datos fiscales y cobros" icono={Receipt}>
+            <PerfilFiscal usuario={usuario} />
+          </BloqueDesplegable>
+        )}
 
         <BloqueDesplegable id="verificacion" titulo="Verificación del perfil" icono={BadgeCheck}>
           <BloqueVerificacion usuario={usuario} />
