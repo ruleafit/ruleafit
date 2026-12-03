@@ -21,7 +21,7 @@ export default function ReprogramarSesionPage() {
         <FormularioReprogramar id={id} clase={clase} />
       )}
       <Link href="/mis-clases" className="mt-6 inline-block text-sm font-semibold text-[#3D4A00] underline">
-        Volver a Mis sesiones
+        Volver a Mis publicaciones
       </Link>
     </div>
   )
