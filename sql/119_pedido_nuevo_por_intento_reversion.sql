@@ -1,0 +1,2 @@
+-- Reversión de 119: volver a crear con su texto de sql/103 la función crear_cobro y con el de sql/107 las funciones
+-- crear_cobro_bono, confirmar_cobro_pagado y crear_pago_pro. La columna cobros.reintento_de puede quedarse (no estorba).

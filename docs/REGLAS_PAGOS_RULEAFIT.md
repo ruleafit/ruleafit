@@ -302,3 +302,6 @@ recupera el uso.
 | Con pagos online activos | Se puede seguir vendiendo en efectivo, pero exige Plan Pro |
 | Sin devolución automática | Anular, bloquear o quedarse sin sesiones no genera devolución: se resuelve entre ambos |
 | Registro | `bonos_efectivo`: foto de precio, sesiones, método, vía y quién declaró el cobro. Se conserva al borrar la cuenta (pendiente de revisión jurídica) |
+
+## Reintentos de pago (sql/119)
+Cada intento lleva un número de pedido nuevo: Redsys rechaza uno repetido (SIS0051). El intento anterior queda «caducado». Si el banco confirma dos intentos de la misma compra, solo cuenta el primero (una plaza, un bono o un alta Pro) y el otro cobro queda en «requiere_reembolso».
