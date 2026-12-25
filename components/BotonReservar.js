@@ -3,7 +3,8 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabaseClient'
 import { PAGOS_VISIBLES } from '../lib/pagosVisibles'
-import { vibrar } from '../lib/nativo'
+import { esApp, vibrar } from '../lib/nativo'
+import { enviarAlBanco } from '../lib/iniciarPago'
 import { plazoCancelacion } from '../lib/plazoCancelacion'
 import AvisoPlazoCancelacion from './AvisoPlazoCancelacion'
 import CancelarReserva from './reserva/CancelarReserva'
@@ -292,7 +293,7 @@ export default function BotonReservar({ clase, onReservado, tamaño = 'normal', 
     const respuesta = await fetch('/api/payments/crear', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${sesion.session?.access_token || ''}` },
-      body: JSON.stringify({ claseId: clase.id, metodo: metodoPago, totalCentimos: desglose.totalCentimos }),
+      body: JSON.stringify({ claseId: clase.id, metodo: metodoPago, totalCentimos: desglose.totalCentimos, enApp: esApp() }),
     }).catch(() => null)
     const datos = respuesta ? await respuesta.json().catch(() => ({})) : {}
     if (!respuesta || !respuesta.ok || !datos.url || !datos.campos) {
@@ -300,18 +301,7 @@ export default function BotonReservar({ clase, onReservado, tamaño = 'normal', 
       setPagando(false)
       return
     }
-    const formulario = document.createElement('form')
-    formulario.method = 'POST'
-    formulario.action = datos.url
-    for (const [nombre, valor] of Object.entries(datos.campos)) {
-      const campo = document.createElement('input')
-      campo.type = 'hidden'
-      campo.name = nombre
-      campo.value = valor
-      formulario.appendChild(campo)
-    }
-    document.body.appendChild(formulario)
-    formulario.submit()
+    enviarAlBanco(datos.url, datos.campos)
   }
 
   async function handleReservar() {

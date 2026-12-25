@@ -3,6 +3,7 @@ import { createClient } from '@supabase/supabase-js'
 import { configRedsysDesdeEntorno, crearPeticionPago, nuevoPedido } from '../../../../lib/pagos/redsys.ts'
 import { calcularDesglose, totalCoincide } from '../../../../lib/pagos/dinero.ts'
 import { urlAvisoBanco } from '../../../../lib/pagos/urlAviso.ts'
+import { urlRetorno } from '../../../../lib/pagos/retornoApp.ts'
 
 const PRECIO_CAMBIADO = 'El precio no coincide con el que se te ha mostrado. Recarga la página y revisa el desglose antes de pagar.'
 
@@ -24,9 +25,9 @@ export async function POST(request) {
     return NextResponse.json({ error: 'Debes iniciar sesión para pagar.' }, { status: 401 })
   }
 
-  let claseId, bonoId, metodo, totalCentimos
+  let claseId, bonoId, metodo, totalCentimos, enApp
   try {
-    ;({ claseId, bonoId, metodo, totalCentimos } = await request.json())
+    ;({ claseId, bonoId, metodo, totalCentimos, enApp } = await request.json())
   } catch {
     return NextResponse.json({ error: 'Cuerpo no válido' }, { status: 400 })
   }
@@ -108,8 +109,8 @@ export async function POST(request) {
     pedido: cobro.pedido,
     importeCentimos: cobro.importe_centimos,
     urlNotificacion: urlAvisoBanco(sitio),
-    urlOk: esBono ? `${sitio}/mis-reservas?pestana=bonos&pago=ok` : `${sitio}/pagos/ok`,
-    urlKo: `${sitio}/pagos/ko`,
+    urlOk: urlRetorno(sitio, esBono ? '/mis-reservas?pestana=bonos&pago=ok' : '/pagos/ok', enApp === true),
+    urlKo: urlRetorno(sitio, '/pagos/ko', enApp === true),
     metodo: metodoPago,
   })
 
