@@ -74,5 +74,10 @@ export async function POST(request) {
     console.error('Webhook Redsys con resultado anómalo:', data.resultado, n.pedido)
     await registrarAlerta(supabaseAdmin, ALERTAS.webhookAnomalo(data.resultado, n.pedido))
   }
+  // Se anota con qué método se pagó según el banco (sql/120). Es informativo: si falla, el pago ya está confirmado.
+  if (n.autorizado && n.metodoBanco) {
+    const anotado = await supabaseAdmin.from('cobros').update({ metodo_banco: n.metodoBanco }).eq('pedido_redsys', n.pedido)
+    if (anotado.error) console.warn('No se ha anotado el método de pago:', anotado.error.code)
+  }
   return NextResponse.json({ ok: true, resultado: data?.resultado })
 }

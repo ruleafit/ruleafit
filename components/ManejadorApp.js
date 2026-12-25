@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react'
 import { supabase } from '../lib/supabaseClient'
-import { escucharRetornoLogin, escucharRetornoPago } from '../lib/nativo'
+import { esAppDeTienda, escucharRetornoLogin, escucharRetornoPago } from '../lib/nativo'
 import { destinoTrasLogin } from '../lib/retorno'
 import { reclamarInvitacionPendiente } from '../lib/invitacion'
 
@@ -17,6 +17,11 @@ export default function ManejadorApp() {
   }, [])
 
   useEffect(() => escucharRetornoPago(), [])
+
+  // Android: hay que anotar el origen en la primera página, antes de que se pierda.
+  useEffect(() => {
+    esAppDeTienda()
+  }, [])
 
   return null
 }

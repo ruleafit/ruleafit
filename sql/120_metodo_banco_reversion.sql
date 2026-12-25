@@ -1,0 +1,2 @@
+-- Reversión de sql/120. Borra lo anotado en la columna.
+-- alter table public.cobros drop column if exists metodo_banco;

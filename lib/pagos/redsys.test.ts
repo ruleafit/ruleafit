@@ -95,6 +95,16 @@ test('la suscripción solo se paga con tarjeta', () => {
   assert.equal(JSON.parse(Buffer.from(f.campos.Ds_MerchantParameters, 'base64').toString()).DS_MERCHANT_PAYMETHODS, 'C')
 })
 
+test('el aviso del banco trae el método usado, sin interpretar', () => {
+  const avisar = (extra: Record<string, string>) => {
+    const b = Buffer.from(JSON.stringify({ Ds_Order: '1234ABCD5678', Ds_Response: '0000', Ds_Amount: '900', ...extra })).toString('base64')
+    return verificarNotificacion(CFG.claveSecreta, { Ds_MerchantParameters: b, Ds_Signature: firmarParametros(CFG.claveSecreta, '1234ABCD5678', b) })
+  }
+  assert.equal(avisar({ Ds_ProcessedPayMethod: '78' }).metodoBanco, '78')
+  assert.equal(avisar({}).metodoBanco, null)
+  assert.equal(avisar({ Ds_ProcessedPayMethod: '<x>' }).metodoBanco, null)
+})
+
 test('crearPeticionPago rechaza pedidos e importes no válidos', () => {
   const base = { urlNotificacion: 'a', urlOk: 'b', urlKo: 'c' }
   assert.throws(() => crearPeticionPago(CFG, { ...base, pedido: 'mal', importeCentimos: 100 }), /pedido/)

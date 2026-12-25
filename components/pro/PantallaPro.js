@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { supabase } from '../../lib/supabaseClient'
 import { iniciarPago } from '../../lib/iniciarPago'
+import { esAppDeTienda } from '../../lib/nativo'
 import { formatearEuros } from '../../lib/pagos/dinero.ts'
 import { formatearMomentoParaMostrar } from '../../lib/formatoFecha'
 import usePro from './usePro'
@@ -19,6 +20,9 @@ export default function PantallaPro() {
   const [trabajando, setTrabajando] = useState(false)
   const [error, setError] = useState('')
   const [aviso, setAviso] = useState('')
+  const [enApp, setEnApp] = useState(false)
+
+  useEffect(() => setEnApp(esAppDeTienda()), [])
 
   useEffect(() => {
     const pago = new URLSearchParams(window.location.search).get('pago')
@@ -73,7 +77,7 @@ export default function PantallaPro() {
     <div className="mx-auto w-full max-w-2xl px-4 py-8 sm:px-6">
       <h1 className="text-3xl font-extrabold text-[#1F2400]">Plan Pro</h1>
       <p className="mt-2 text-sm text-[#6B7355]">
-        {precio} al mes. Con Pro puedes crear y vender bonos de sesiones. Sin prueba gratuita ni permanencia.
+        {enApp ? 'Con Pro puedes crear y vender bonos de sesiones.' : `${precio} al mes. Con Pro puedes crear y vender bonos de sesiones. Sin prueba gratuita ni permanencia.`}
       </p>
       {aviso && <p role="status" className="mt-4 corte-card border border-[#B5E600] bg-[#EDF5C9] p-3 text-sm text-[#1F2400]">{aviso}</p>}
 
@@ -97,7 +101,7 @@ export default function PantallaPro() {
                   Cancelar la renovación
                 </button>
               )}
-              {pro.puede_reactivar && (
+              {pro.puede_reactivar && !enApp && (
                 <button type="button" disabled={trabajando} className={boton}
                   onClick={() => llamar('reactivar_pro', null, 'Renovación reactivada.')}>
                   Reactivar la renovación
@@ -111,6 +115,8 @@ export default function PantallaPro() {
               )}
             </div>
           </>
+        ) : enApp ? (
+          <p className="text-sm text-[#1F2400]">La contratación de Pro no está disponible en la app.</p>
         ) : !pro.fiscal_activo ? (
           <p className="text-sm text-[#1F2400]">
             Antes de contratar Pro necesitas tus datos fiscales aprobados en{' '}

@@ -154,6 +154,8 @@ export type NotificacionRedsys = {
   autorizado: boolean
   codigoRespuesta: string | null
   codigoAutorizacion: string | null
+  /** Código del método con el que se pagó, tal como lo manda el banco (Ds_ProcessedPayMethod). Sin interpretar. */
+  metodoBanco: string | null
   /** Referencia de la tarjeta guardada y operación original (solo si se pidió guardarTarjeta). */
   identificadorTarjeta: string | null
   cofTxnid: string | null
@@ -184,6 +186,7 @@ export function verificarNotificacion(
     autorizado: false,
     codigoRespuesta: null,
     codigoAutorizacion: null,
+    metodoBanco: null,
     identificadorTarjeta: null,
     cofTxnid: null,
   }
@@ -223,6 +226,7 @@ export function verificarNotificacion(
 
   const respuesta = buscar('Ds_Response')
   const importe = buscar('Ds_Amount')
+  const metodo = buscar('Ds_ProcessedPayMethod')
   const numeroRespuesta = respuesta !== null && /^\d{1,4}$/.test(respuesta) ? Number(respuesta) : null
 
   return {
@@ -233,6 +237,7 @@ export function verificarNotificacion(
     autorizado: numeroRespuesta !== null && numeroRespuesta >= 0 && numeroRespuesta <= 99,
     codigoRespuesta: respuesta,
     codigoAutorizacion: buscar('Ds_AuthorisationCode'),
+    metodoBanco: metodo !== null && /^[A-Za-z0-9]{1,10}$/.test(metodo) ? metodo : null,
     identificadorTarjeta: buscar('Ds_Merchant_Identifier'),
     cofTxnid: buscar('Ds_Merchant_Cof_Txnid'),
   }
