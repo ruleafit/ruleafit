@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { configRedsysDesdeEntorno, crearPeticionPago, nuevoPedido } from '../../../../lib/pagos/redsys.ts'
 import { totalCoincide } from '../../../../lib/pagos/dinero.ts'
+import { urlAvisoBanco } from '../../../../lib/pagos/urlAviso.ts'
 
 // Alta de la suscripción Pro (sql/107). El organizador envía su token de sesión y el importe que se le ha enseñado.
 // El precio sale de la base de datos. La tarjeta se guarda en el banco para el cobro mensual: Ruleafit no la ve.
@@ -63,7 +64,7 @@ export async function POST(request) {
     crearPeticionPago(cfg, {
       pedido: pago.pedido,
       importeCentimos: pago.importe_centimos,
-      urlNotificacion: `${sitio}/api/payments/redsys-webhook`,
+      urlNotificacion: urlAvisoBanco(sitio),
       urlOk: `${sitio}/pro?pago=ok`,
       urlKo: `${sitio}/pro?pago=ko`,
       metodo: 'tarjeta',

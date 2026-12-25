@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { configRedsysDesdeEntorno, crearPeticionPago, nuevoPedido } from '../../../../lib/pagos/redsys.ts'
 import { calcularDesglose, totalCoincide } from '../../../../lib/pagos/dinero.ts'
+import { urlAvisoBanco } from '../../../../lib/pagos/urlAviso.ts'
 
 const PRECIO_CAMBIADO = 'El precio no coincide con el que se te ha mostrado. Recarga la página y revisa el desglose antes de pagar.'
 
@@ -106,7 +107,7 @@ export async function POST(request) {
   const formulario = crearPeticionPago(cfg, {
     pedido: cobro.pedido,
     importeCentimos: cobro.importe_centimos,
-    urlNotificacion: `${sitio}/api/payments/redsys-webhook`,
+    urlNotificacion: urlAvisoBanco(sitio),
     urlOk: esBono ? `${sitio}/mis-reservas?pestana=bonos&pago=ok` : `${sitio}/pagos/ok`,
     urlKo: `${sitio}/pagos/ko`,
     metodo: metodoPago,
