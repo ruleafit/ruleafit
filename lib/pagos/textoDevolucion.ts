@@ -4,7 +4,7 @@ import { formatearEuros } from './dinero.ts'
 // (el cobro pasa a 'requiere_reembolso'); no se afirma que el dinero ya haya llegado hasta que el banco confirma.
 
 export const DEVOLUCION_EN_MARCHA =
-  'La devolución íntegra de lo pagado se ha tramitado automáticamente. Puede tardar unos días en verse en tu cuenta.'
+  'La devolución íntegra de lo pagado queda solicitada. Puede tardar unos días en verse en tu cuenta.'
 export const DEVOLUCION_COMPLETADA = 'Devolución íntegra completada. Puede tardar unos días en verse en tu cuenta.'
 export const BONO_DEVUELTO = 'La sesión de tu bono vuelve a estar disponible.'
 export const DEVOLUCION_PARCIAL = 'Devuelta la parte no usada. Puede tardar unos días en verse en tu cuenta.'

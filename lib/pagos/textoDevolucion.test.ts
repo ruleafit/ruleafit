@@ -10,7 +10,7 @@ test('texto según el estado real del cobro', () => {
 })
 
 test('mensaje tras cancelar', () => {
-  assert.match(mensajeCancelacion({ cancelacion_tardia: false, reembolso: 'pendiente' }), /tramitado automáticamente/)
+  assert.match(mensajeCancelacion({ cancelacion_tardia: false, reembolso: 'pendiente' }), /queda solicitada/)
   assert.match(mensajeCancelacion({ usaba_bono: true }), /vuelve a estar disponible/)
   assert.equal(mensajeCancelacion({ cancelacion_tardia: false, reembolso: null }), 'Reserva cancelada correctamente.')
   assert.equal(mensajeCancelacion(null), 'Reserva cancelada correctamente.')

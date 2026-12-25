@@ -302,6 +302,12 @@ export function interpretarRespuestaDevolucion(
   return { resultado: 'rechazada', codigoRespuesta: n.codigoRespuesta }
 }
 
+/** Motivo técnico de un fallo de red: solo nombre y código del error, nunca datos de la petición. */
+function causaDeRed(e: unknown): string {
+  const err = e as { name?: string; cause?: { code?: string } } | null
+  return [err?.name, err?.cause?.code].filter(Boolean).join(' ') || 'desconocido'
+}
+
 /** Envía la devolución al banco. Nunca lanza por fallos de red: devuelve 'desconocido'. */
 export async function solicitarDevolucion(
   cfg: ConfigRedsys,
@@ -317,8 +323,8 @@ export async function solicitarDevolucion(
       body: JSON.stringify(campos),
       signal: AbortSignal.timeout(20_000),
     })
-  } catch {
-    return { resultado: 'desconocido', codigoRespuesta: null, detalle: 'sin respuesta del banco' }
+  } catch (e) {
+    return { resultado: 'desconocido', codigoRespuesta: null, detalle: `sin respuesta del banco (${causaDeRed(e)})` }
   }
   if (!respuesta.ok) {
     return { resultado: 'desconocido', codigoRespuesta: null, detalle: `HTTP ${respuesta.status}` }
