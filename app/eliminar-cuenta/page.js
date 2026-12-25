@@ -51,7 +51,7 @@ export default function EliminarCuentaInfoPage() {
 
       <h2 className={h2Class}>¿No puedes entrar en tu cuenta?</h2>
       <p className={pClass}>
-        Escríbenos a <strong>rfp99trabajo@gmail.com</strong> desde el correo con el que te registraste y la
+        Escríbenos a <strong>ruleafit@gmail.com</strong> desde el correo con el que te registraste y la
         eliminaremos por ti. Más información en nuestra{' '}
         <Link href="/privacidad" className="font-semibold text-[#5c7300] underline">Política de privacidad</Link>.
       </p>

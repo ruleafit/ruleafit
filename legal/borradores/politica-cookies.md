@@ -41,4 +41,4 @@ Si en el futuro se añaden herramientas de análisis, publicidad u otras que req
 
 ## 6. Contacto
 
-[EMAIL DE CONTACTO]
+ruleafit@gmail.com

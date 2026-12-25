@@ -39,11 +39,11 @@ export default function PoliticaPrivacidadPage() {
 
       <h3 className={h3Class}>Identidad del responsable del tratamiento de los datos personales</h3>
       <p className={pClass}>
-        El responsable del tratamiento de los datos personales recogidos en Ruleafit es: <strong>Rubén Fernández Personat</strong>, con NIF <strong>23879574P</strong> (en adelante, Responsable del tratamiento). Sus datos de contacto son los siguientes:
+        El responsable del tratamiento de los datos personales recogidos en Ruleafit es: <strong>Francisco Javier Leal Ojeda</strong>, con NIF <strong>54438246Y</strong> (en adelante, Responsable del tratamiento). Sus datos de contacto son los siguientes:
       </p>
       <ul className={ulClass}>
-        <li><strong>Dirección:</strong> C/ Lora del Río 46, 41420 Fuentes de Andalucía, Sevilla</li>
-        <li><strong>Email de contacto:</strong> rfp99trabajo@gmail.com</li>
+        <li><strong>Dirección:</strong> C/ La Portada, 16, 41318 Villaverde del Río, Sevilla</li>
+        <li><strong>Email de contacto:</strong> ruleafit@gmail.com</li>
       </ul>
 
       <h3 className={h3Class}>Registro de Datos de Carácter Personal</h3>
@@ -68,7 +68,7 @@ export default function PoliticaPrivacidadPage() {
       <h3 className={h3Class}>Categorías de datos personales</h3>
       {AVISOS_ZONA_VISIBLES ? (
       <p className={pClass}>
-        Las categorías de datos que se tratan en Ruleafit son: datos identificativos (dirección de correo electrónico, contraseña almacenada de forma cifrada, nombre de usuario público, tipo de perfil —cliente o entrenador— y el registro de las sesiones publicadas o reservadas por el Usuario) y, únicamente si el Usuario activa la función «Avisos de sesiones en mi zona», la zona habitual que él mismo elige (su nombre y coordenadas aproximadas), el radio, las categorías deportivas y la franja horaria preferidos y la modalidad de aviso elegida (inmediata o resumen diario). Ruleafit no accede a la ubicación del dispositivo del Usuario para esta función.
+        Las categorías de datos que se tratan en Ruleafit son: datos identificativos (dirección de correo electrónico, contraseña almacenada de forma cifrada, nombre de usuario público, tipo de perfil —cliente o entrenador— y el registro de las sesiones publicadas o reservadas por el Usuario) y, únicamente si el Usuario activa la función «Avisos de sesiones en mi zona», la zona habitual que él mismo elige (su nombre y las coordenadas del lugar que selecciona en el buscador, guardadas con la precisión que devuelve ese buscador), el radio, las categorías deportivas y la franja horaria preferidos y la modalidad de aviso elegida (inmediata o resumen diario). Ruleafit no accede a la ubicación del dispositivo del Usuario para esta función.
       </p>
       ) : (
       <p className={pClass}>
@@ -221,8 +221,8 @@ export default function PoliticaPrivacidadPage() {
         Esta solicitud y todo otro documento adjunto podrá enviarse a la siguiente dirección y/o correo electrónico:
       </p>
       <ul className={ulClass}>
-        <li><strong>Dirección postal:</strong> C/ Lora del Río 46, 41420 Fuentes de Andalucía, Sevilla</li>
-        <li><strong>Correo electrónico:</strong> rfp99trabajo@gmail.com</li>
+        <li><strong>Dirección postal:</strong> C/ La Portada, 16, 41318 Villaverde del Río, Sevilla</li>
+        <li><strong>Correo electrónico:</strong> ruleafit@gmail.com</li>
       </ul>
 
       <h3 className={h3Class}>Enlaces a sitios web de terceros</h3>

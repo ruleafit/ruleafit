@@ -6,7 +6,7 @@
 
 ## 1. Quiénes somos
 
-El titular de Ruleafit es [TITULAR: nombre o razón social], con NIF/CIF [NIF/CIF], domicilio en [DOMICILIO FISCAL] y correo [EMAIL DE CONTACTO] (en adelante, "Ruleafit"). [REVISAR: hoy figura como titular una persona física; si al lanzar los pagos se constituye una sociedad o se cambia el régimen, actualizar este apartado y el aviso legal].
+El titular de Ruleafit es Francisco Javier Leal Ojeda (autónomo), con NIF/CIF 54438246-Y, domicilio en C/ La Portada, 16, 41318 Villaverde del Río, Sevilla y correo ruleafit@gmail.com (en adelante, "Ruleafit"). [REVISAR: hoy figura como titular una persona física; si al lanzar los pagos se constituye una sociedad o se cambia el régimen, actualizar este apartado y el aviso legal].
 
 ## 2. Qué es Ruleafit
 
@@ -71,13 +71,16 @@ No está permitido publicar contenido ilegal, discriminatorio o engañoso, ni su
 
 Las insignias «Identidad verificada» y «Centro verificado» indican que se ha comprobado documentación; «Titulación declarada» está pendiente de revisión y «Titulación acreditada» se ha revisado. Ruleafit no certifica la autenticidad de los documentos ante quien los emite ni garantiza la habilitación profesional.
 
+## Información precontractual del organizador — NUEVO, a revisar
+Antes de pagar, la ficha de cada sesión debe indicar si quien la ofrece actúa como **profesional (autónomo o empresa) o como particular**, y que Ruleafit solo es intermediaria: cuando el organizador no es profesional, las normas de consumo no se aplican a esa relación. [REVISAR: cómo se declara en el perfil fiscal y dónde se muestra; hoy la app no lo muestra en la ficha.]
+
 ## 11. Responsabilidad
 
 Ruleafit responde de la correcta gestión de la plataforma y del cobro, pero **no responde** de la calidad, idoneidad ni resultado de las sesiones, ni de los daños que ocurran durante ellas, salvo cuando la ley lo establezca. Nada de lo aquí dispuesto limita los derechos que la ley reconoce a los consumidores.
 
 ## 12. Reclamaciones
 
-Para cobros, cancelaciones y devoluciones puedes abrir una reclamación en «Mis reservas → Reclamaciones»: recibirás un número de caso y verás su estado y el de la devolución. Mientras está abierta, el importe no se entrega al organizador. También puedes escribir a [EMAIL DE CONTACTO]. Ruleafit dispone de hojas de reclamaciones [REVISAR: forma de ponerlas a disposición y organismo de consumo de referencia; no mencionar la plataforma europea de litigios en línea, ya no operativa].
+Para cobros, cancelaciones y devoluciones puedes abrir una reclamación en «Mis reservas → Reclamaciones»: recibirás un número de caso y verás su estado y el de la devolución. Mientras está abierta, el importe no se entrega al organizador. También puedes escribir a ruleafit@gmail.com. Ruleafit dispone de hojas de reclamaciones [REVISAR: forma de ponerlas a disposición y organismo de consumo de referencia; no mencionar la plataforma europea de litigios en línea, ya no operativa].
 
 ## 13. Datos personales
 

@@ -28,11 +28,11 @@ export default function AvisoLegalPage() {
         En cumplimiento con el deber de información dispuesto en la Ley 34/2002 de Servicios de la Sociedad de la Información y el Comercio Electrónico (LSSI-CE) de 11 de julio, se facilitan a continuación los siguientes datos de información general de este sitio web:
       </p>
       <p className={pClass}>
-        La titularidad de este sitio web, https://www.ruleafit.com, (en adelante, Sitio Web) la ostenta: <strong>Rubén Fernández Personat</strong>, con NIF <strong>23879574-P</strong>, y cuyos datos de contacto son:
+        La titularidad de este sitio web, https://www.ruleafit.com, (en adelante, Sitio Web) la ostenta: <strong>Francisco Javier Leal Ojeda</strong>, con NIF <strong>54438246-Y</strong>, y cuyos datos de contacto son:
       </p>
       <ul className={ulClass}>
-        <li><strong>Dirección:</strong> C/ Lora del Río 46, 41420 Fuentes de Andalucía, Sevilla</li>
-        <li><strong>Email de contacto:</strong> rfp99trabajo@gmail.com</li>
+        <li><strong>Dirección:</strong> C/ La Portada, 16, 41318 Villaverde del Río, Sevilla</li>
+        <li><strong>Email de contacto:</strong> ruleafit@gmail.com</li>
       </ul>
 
       <h2 className={h2Class}>II. NATURALEZA DEL SERVICIO</h2>

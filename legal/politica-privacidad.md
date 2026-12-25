@@ -19,10 +19,10 @@ Esta política de privacidad está adaptada a la normativa española y europea v
 
 ### Identidad del responsable del tratamiento de los datos personales
 
-El responsable del tratamiento de los datos personales recogidos en Ruleafit es: **Rubén Fernández Personat**, con NIF **23879574P** (en adelante, Responsable del tratamiento). Sus datos de contacto son los siguientes:
+El responsable del tratamiento de los datos personales recogidos en Ruleafit es: **Francisco Javier Leal Ojeda**, con NIF **54438246Y** (en adelante, Responsable del tratamiento). Sus datos de contacto son los siguientes:
 
-- **Dirección:** C/ Lora del Río 46, 41420 Fuentes de Andalucía, Sevilla
-- **Email de contacto:** rfp99trabajo@gmail.com
+- **Dirección:** C/ La Portada, 16, 41318 Villaverde del Río, Sevilla
+- **Email de contacto:** ruleafit@gmail.com
 
 ### Registro de Datos de Carácter Personal
 
@@ -42,7 +42,7 @@ El tratamiento de los datos personales del Usuario se someterá a los siguientes
 
 ### Categorías de datos personales
 
-Las categorías de datos que se tratan en Ruleafit son: datos identificativos (dirección de correo electrónico, contraseña almacenada de forma cifrada, nombre de usuario público, tipo de perfil —cliente o entrenador— y el registro de las sesiones publicadas o reservadas por el Usuario) y, únicamente si el Usuario activa la función «Avisos de sesiones en mi zona», la zona habitual que él mismo elige (su nombre y coordenadas aproximadas), el radio, las categorías deportivas y la franja horaria preferidos y la modalidad de aviso elegida (inmediata o resumen diario). Ruleafit no accede a la ubicación del dispositivo del Usuario para esta función.
+Las categorías de datos que se tratan en Ruleafit son: datos identificativos (dirección de correo electrónico, contraseña almacenada de forma cifrada, nombre de usuario público, tipo de perfil —cliente o entrenador— y el registro de las sesiones publicadas o reservadas por el Usuario) y, únicamente si el Usuario activa la función «Avisos de sesiones en mi zona», la zona habitual que él mismo elige (su nombre y las coordenadas del lugar que selecciona en el buscador, guardadas con la precisión que devuelve ese buscador), el radio, las categorías deportivas y la franja horaria preferidos y la modalidad de aviso elegida (inmediata o resumen diario). Ruleafit no accede a la ubicación del dispositivo del Usuario para esta función.
 
 En ningún caso se tratan categorías especiales de datos personales en el sentido del artículo 9 del RGPD.
 
@@ -134,8 +134,8 @@ Así pues, el Usuario podrá ejercitar sus derechos mediante comunicación escri
 
 Esta solicitud y todo otro documento adjunto podrá enviarse a la siguiente dirección y/o correo electrónico:
 
-- **Dirección postal:** C/ Lora del Río 46, 41420 Fuentes de Andalucía, Sevilla
-- **Correo electrónico:** rfp99trabajo@gmail.com
+- **Dirección postal:** C/ La Portada, 16, 41318 Villaverde del Río, Sevilla
+- **Correo electrónico:** ruleafit@gmail.com
 
 ### Enlaces a sitios web de terceros
 

@@ -26,17 +26,17 @@ export default function CaptacionEntrenadores() {
             : 'Publicas tu sesión en dos minutos y cobras directamente a tus alumnos.'}
         </p>
 
-        <div className="mt-4 grid w-full grid-cols-1 gap-8 sm:grid-cols-3">
+        <div className="mt-4 grid w-full grid-cols-3 gap-3 sm:gap-8">
           {PUNTOS_CAPTACION_ENTRENADOR.map(({ texto, Icono }, indice) => (
             <RevelarAlLlegar
               key={texto}
               delayMs={indice * 100}
               className="flex flex-col items-center gap-3 text-center"
             >
-              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white/10">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white/10 sm:h-14 sm:w-14">
                 <Icono className="h-7 w-7 text-[#B5E600]" strokeWidth={1.75} />
               </div>
-              <p className="text-sm font-semibold text-white">{texto}</p>
+              <p className="text-xs font-semibold text-white sm:text-sm">{texto}</p>
             </RevelarAlLlegar>
           ))}
         </div>

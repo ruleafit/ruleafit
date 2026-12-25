@@ -37,6 +37,8 @@ export default function RegistroPage() {
   const [password, setPassword] = useState('')
   const [username, setUsername] = useState('')
   const [aceptaMayoria, setAceptaMayoria] = useState(false)
+  const [aceptaPrivacidad, setAceptaPrivacidad] = useState(false)
+  const [errorPrivacidad, setErrorPrivacidad] = useState('')
   const [mensaje, setMensaje] = useState('')
   const [registroExitoso, setRegistroExitoso] = useState(false)
   const [errorUsername, setErrorUsername] = useState('')
@@ -65,10 +67,15 @@ export default function RegistroPage() {
     setErrorUsername('')
 
     if (!aceptaMayoria) {
-      setErrorMayoria('Marca la casilla para confirmar que eres mayor de 18 años y aceptar el aviso legal.')
+      setErrorMayoria('Marca la casilla para confirmar que eres mayor de 18 años y aceptar el aviso legal y las condiciones de uso.')
       return
     }
     setErrorMayoria('')
+    if (!aceptaPrivacidad) {
+      setErrorPrivacidad('Marca la casilla para confirmar que has leído la política de privacidad.')
+      return
+    }
+    setErrorPrivacidad('')
 
     setCargando(true)
 
@@ -119,10 +126,15 @@ export default function RegistroPage() {
 
   async function entrarConGoogle() {
     if (!aceptaMayoria) {
-      setErrorMayoria('Marca la casilla para confirmar que eres mayor de 18 años y aceptar el aviso legal.')
+      setErrorMayoria('Marca la casilla para confirmar que eres mayor de 18 años y aceptar el aviso legal y las condiciones de uso.')
       return
     }
     setErrorMayoria('')
+    if (!aceptaPrivacidad) {
+      setErrorPrivacidad('Marca la casilla para confirmar que has leído la política de privacidad.')
+      return
+    }
+    setErrorPrivacidad('')
 
     // Dentro de la app de iPhone, Google se abre en el navegador del sistema.
     if (esApp()) {
@@ -242,7 +254,7 @@ export default function RegistroPage() {
                         rel="noopener noreferrer"
                         className="font-semibold text-[#3D4A00] underline hover:text-[#1F2400]"
                       >
-                        aviso legal
+                        aviso legal y las condiciones de uso
                       </a>
                       .
                     </span>
@@ -251,6 +263,38 @@ export default function RegistroPage() {
                     <p className="mt-1 flex items-start gap-1.5 text-sm text-red-600">
                       <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.75} />
                       {errorMayoria}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label className="flex items-start gap-3">
+                    <input
+                      type="checkbox"
+                      checked={aceptaPrivacidad}
+                      onChange={(e) => {
+                        setAceptaPrivacidad(e.target.checked)
+                        if (e.target.checked) setErrorPrivacidad('')
+                      }}
+                      className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#E2E6CF] accent-[#B5E600] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B5E600] focus-visible:ring-offset-2"
+                    />
+                    <span className="text-sm text-[#1F2400]">
+                      He leído la{' '}
+                      <a
+                        href="/privacidad"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-[#3D4A00] underline hover:text-[#1F2400]"
+                      >
+                        política de privacidad
+                      </a>
+                      .
+                    </span>
+                  </label>
+                  {errorPrivacidad && (
+                    <p className="mt-1 flex items-start gap-1.5 text-sm text-red-600">
+                      <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.75} />
+                      {errorPrivacidad}
                     </p>
                   )}
                 </div>

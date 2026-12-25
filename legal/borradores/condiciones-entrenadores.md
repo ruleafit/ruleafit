@@ -74,6 +74,11 @@ Ruleafit puede suspender la cuenta y retener liquidaciones, con motivo justifica
 
 Si el organizador tiene su domicilio fiscal en **Canarias, Ceuta o Melilla**, su perfil se revisa manualmente y la facturación se ajustará al impuesto que corresponda. [REVISAR: IGIC/IPSI; decidir si se admiten al lanzamiento]. En Navarra y País Vasco rige la normativa foral para las declaraciones.
 
-## 14. Modificaciones, ley aplicable y jurisdicción
+## 14. Transparencia, moderación y contenidos (P2B y DSA) — NUEVO, a revisar por el jurista
+- **Reglamento (UE) 2019/1150 (P2B).** Ruleafit informará con antelación razonable de los cambios en estas condiciones, motivará las suspensiones o restricciones de cuenta, explicará los criterios principales de ordenación de las sesiones y facilitará un sistema interno de reclamaciones. [REVISAR: plazo de preaviso (15 días en P2B), mediación y datos de contacto.]
+- **Reglamento (UE) 2022/2065 (DSA).** Ruleafit mantiene un canal para denunciar contenidos o conductas ilícitas, motiva sus decisiones de retirada o restricción y permite recurrirlas. [REVISAR: punto único de contacto, informe de transparencia o exención de microempresa.]
+- **Fotografías y contenidos subidos por el organizador.** El organizador garantiza que es titular de las imágenes, textos y demás contenidos que sube, o que tiene permiso expreso de sus autores y de las personas que aparecen en ellos (derechos de imagen), y **mantendrá indemne a Ruleafit** frente a reclamaciones de terceros por ese motivo. Ruleafit podrá retirarlos si recibe una denuncia fundada. [REVISAR: redacción de la cláusula de indemnidad.]
+
+## 15. Modificaciones, ley aplicable y jurisdicción
 
 Ruleafit puede modificar estas condiciones avisando con antelación razonable [PLAZO]. Se aplica la ley española; las partes se someten a los juzgados de [LOCALIDAD], salvo que la ley imponga otro fuero.
