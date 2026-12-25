@@ -144,6 +144,10 @@ de Ruleafit es su comisión y Pro. **Nunca emitir autofacturas ni facturas por e
 | Pagos | apagados | activos con TPV simulado |
 | Crons de pagos | ninguno de alertas ni devoluciones | caducidad y liberación; sin alertas ni devoluciones |
 
+**Límite de cuentas para probar en real (`sql/121`, sin aplicar):** mientras `config_pagos.cobros_abiertos` sea false (valor
+por defecto), solo pueden iniciar pagos las cuentas de `pagos_cuentas_prueba`. Lo aplica la base al insertar en `cobros`
+y `pagos_pro`. Con la lista vacía no paga nadie. Para abrir a todos: `cobros_abiertos = true`.
+
 ## 8. Checklist antes de activar pagos en Producción (en este orden)
 
 ### A. Asesor legal y fiscal (puede cambiar el desarrollo)

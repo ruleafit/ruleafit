@@ -1,0 +1,6 @@
+-- Reversión de sql/121. OJO: quita el límite; con pagos_activos en true pasaría a poder pagar cualquiera.
+-- drop trigger if exists cobros_cuenta_habilitada on public.cobros;
+-- drop trigger if exists pagos_pro_cuenta_habilitada on public.pagos_pro;
+-- drop function if exists public.exigir_cuenta_habilitada();
+-- drop table if exists public.pagos_cuentas_prueba;
+-- alter table public.config_pagos drop column if exists cobros_abiertos;
