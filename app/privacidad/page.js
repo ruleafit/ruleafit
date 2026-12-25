@@ -138,6 +138,9 @@ export default function PoliticaPrivacidadPage() {
       <p className={pClass}>
         Los datos personales solo serán retenidos durante el tiempo mínimo necesario para los fines de su tratamiento y, en todo caso, únicamente durante el siguiente plazo: mientras el Usuario mantenga su cuenta activa y, tras su baja, durante los plazos legalmente exigibles, o hasta que el Usuario solicite su supresión.
       </p>
+      <p className={pClass}>
+        Los datos fiscales, de facturación y de pagos (datos identificativos y fiscales del organizador, IBAN, facturas, cobros, liquidaciones y devoluciones) se conservan, tras la baja de la cuenta, bloqueados durante seis años, conforme a la normativa mercantil y tributaria. Durante ese plazo solo se utilizan para atender requerimientos de las Administraciones Públicas, jueces y tribunales; transcurrido, se suprimen. Al eliminar la cuenta, el resto de datos personales se anonimizan o se suprimen.
+      </p>
       {AVISOS_ZONA_VISIBLES && (
         <p className={pClass}>
           La zona habitual y las preferencias de «Avisos de sesiones en mi zona» se conservan mientras la cuenta esté abierta. Si el Usuario desactiva la función, deja de recibir avisos y esos datos dejan de utilizarse para enviarlos, pero la configuración permanece guardada e inactiva en su cuenta para que pueda reactivarla; el Usuario puede solicitar su supresión en cualquier momento ejerciendo sus derechos conforme a esta política, y se eliminan siempre al eliminar la cuenta. Los avisos recibidos se conservan en el historial de notificaciones de forma limitada (los más recientes) y los registros técnicos asociados a su envío se eliminan automáticamente en un plazo máximo de 90 días.
@@ -160,6 +163,9 @@ export default function PoliticaPrivacidadPage() {
       </ol>
       <p className={pClass}>
         Cuando el Usuario envía una solicitud de verificación, el equipo de Ruleafit recibe un aviso por correo electrónico a través de Resend con su nombre de usuario y el tipo de solicitud, sin documentos adjuntos. Los documentos se almacenan en Supabase.
+      </p>
+      <p className={pClass}>
+        Ruleafit utiliza Resend (Resend, Inc., Estados Unidos), como encargado del tratamiento, para enviar todos los correos electrónicos de la plataforma: confirmación de cuenta y recuperación de contraseña, comunicaciones del servicio y avisos internos al equipo de Ruleafit (comentarios, denuncias, solicitudes de verificación y solicitudes de centros). Para ello Resend recibe la dirección de correo del destinatario y el contenido del mensaje.
       </p>
       <p className={pClass}>
         Los datos enviados mediante el formulario de centros se envían, además, por correo electrónico al equipo de Ruleafit a través de Resend (Resend, Inc., Estados Unidos), que actúa como encargado del tratamiento con la finalidad de enviar correo electrónico transaccional.

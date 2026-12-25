@@ -76,6 +76,8 @@ En el momento en que se obtengan los datos personales, se informará al Usuario 
 
 Los datos personales solo serán retenidos durante el tiempo mínimo necesario para los fines de su tratamiento y, en todo caso, únicamente durante el siguiente plazo: mientras el Usuario mantenga su cuenta activa y, tras su baja, durante los plazos legalmente exigibles, o hasta que el Usuario solicite su supresión.
 
+Los datos fiscales, de facturación y de pagos (datos identificativos y fiscales del organizador, IBAN, facturas, cobros, liquidaciones y devoluciones) se conservan, tras la baja de la cuenta, bloqueados durante seis años, conforme a la normativa mercantil y tributaria. Durante ese plazo solo se utilizan para atender requerimientos de las Administraciones Públicas, jueces y tribunales; transcurrido, se suprimen. Al eliminar la cuenta, el resto de datos personales se anonimizan o se suprimen.
+
 La zona habitual y las preferencias de «Avisos de sesiones en mi zona» se conservan mientras la cuenta esté abierta. Si el Usuario desactiva la función, deja de recibir avisos y esos datos dejan de utilizarse para enviarlos, pero la configuración permanece guardada e inactiva en su cuenta para que pueda reactivarla; el Usuario puede solicitar su supresión en cualquier momento ejerciendo sus derechos conforme a esta política, y se eliminan siempre al eliminar la cuenta. Los avisos recibidos se conservan en el historial de notificaciones de forma limitada (los más recientes) y los registros técnicos asociados a su envío se eliminan automáticamente en un plazo máximo de 90 días.
 
 Las solicitudes del formulario de centros que no lleguen a convertirse en una relación con Ruleafit se conservan, como criterio general, durante un máximo de 12 meses desde el último contacto, salvo que existan obligaciones legales aplicables, y se revisan y eliminan pasado ese plazo o antes si la persona interesada solicita su supresión. Si el centro se registra y establece una relación con Ruleafit, sus datos se gestionan conforme a la política aplicable a esa relación.
@@ -89,6 +91,8 @@ Los datos personales del Usuario serán compartidos con los siguientes destinata
 1. **Vercel Inc.**, con domicilio en 440 N Barranca Avenue #4133, Covina, CA 91723, Estados Unidos. Contacto: privacy@vercel.com. Finalidad: alojamiento del sitio web.
 
 2. **Supabase, Inc.**, Estados Unidos. Contacto: privacy@supabase.com. Finalidad: alojamiento de la base de datos y gestión de la autenticación de usuarios. Los servidores de base de datos están ubicados en la Unión Europea (Irlanda).
+
+Ruleafit utiliza Resend (Resend, Inc., Estados Unidos), como encargado del tratamiento, para enviar todos los correos electrónicos de la plataforma: confirmación de cuenta y recuperación de contraseña, comunicaciones del servicio y avisos internos al equipo de Ruleafit (comentarios, denuncias, solicitudes de verificación y solicitudes de centros). Para ello Resend recibe la dirección de correo del destinatario y el contenido del mensaje.
 
 Los datos enviados mediante el formulario de centros se envían, además, por correo electrónico al equipo de Ruleafit a través de Resend (Resend, Inc., Estados Unidos), que actúa como encargado del tratamiento con la finalidad de enviar correo electrónico transaccional.
 
