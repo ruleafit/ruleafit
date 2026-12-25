@@ -77,7 +77,7 @@ test('crearPeticionPago: campos, concepto RULEAFIT y firma coherente', () => {
   assert.equal(p.DS_MERCHANT_TRANSACTIONTYPE, '0')
   assert.equal(p.DS_MERCHANT_MERCHANTNAME, 'RULEAFIT')
   assert.equal(p.DS_MERCHANT_PRODUCTDESCRIPTION, 'RULEAFIT')
-  assert.equal(p.DS_MERCHANT_PAYMETHODS, 'C')
+  assert.equal('DS_MERCHANT_PAYMETHODS' in p, false) // la página ofrece también Google Pay
   assert.equal(
     f.campos.Ds_Signature,
     firmarParametros(CLAVE_PRUEBAS, '1234ABCD5678', f.campos.Ds_MerchantParameters)
@@ -86,6 +86,13 @@ test('crearPeticionPago: campos, concepto RULEAFIT y firma coherente', () => {
     pedido: '1234ABCD5678', importeCentimos: 100, urlNotificacion: 'a', urlOk: 'b', urlKo: 'c', metodo: 'bizum',
   })
   assert.equal(JSON.parse(Buffer.from(bizum.campos.Ds_MerchantParameters, 'base64').toString()).DS_MERCHANT_PAYMETHODS, 'z')
+})
+
+test('la suscripción solo se paga con tarjeta', () => {
+  const f = crearPeticionPago(CFG, {
+    pedido: '1234ABCD5678', importeCentimos: 4000, urlNotificacion: 'a', urlOk: 'b', urlKo: 'c', metodo: 'tarjeta', guardarTarjeta: true,
+  })
+  assert.equal(JSON.parse(Buffer.from(f.campos.Ds_MerchantParameters, 'base64').toString()).DS_MERCHANT_PAYMETHODS, 'C')
 })
 
 test('crearPeticionPago rechaza pedidos e importes no válidos', () => {
