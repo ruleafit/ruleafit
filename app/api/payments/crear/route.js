@@ -4,6 +4,7 @@ import { configRedsysDesdeEntorno, crearPeticionPago, nuevoPedido } from '../../
 import { calcularDesglose, totalCoincide } from '../../../../lib/pagos/dinero.ts'
 import { urlAvisoBanco } from '../../../../lib/pagos/urlAviso.ts'
 import { urlRetorno } from '../../../../lib/pagos/retornoApp.ts'
+import { supabaseAdmin } from '../../../../lib/supabaseAdmin'
 
 const PRECIO_CAMBIADO = 'El precio no coincide con el que se te ha mostrado. Recarga la página y revisa el desglose antes de pagar.'
 
@@ -36,7 +37,7 @@ export async function POST(request) {
   if (typeof id !== 'string' || !/^[0-9a-f-]{36}$/i.test(id) || (esBono && claseId !== undefined)) {
     return NextResponse.json({ error: esBono ? 'Bono no válido' : 'Sesión no válida' }, { status: 400 })
   }
-  const metodoPago = metodo === 'bizum' ? 'bizum' : 'tarjeta'
+  const metodoPago = metodo === 'bizum' || metodo === 'googlepay' ? metodo : 'tarjeta'
 
   // Cliente con la sesión del alumno: crear_cobro() usa auth.uid().
   const supabaseUsuario = createClient(
@@ -78,7 +79,8 @@ export async function POST(request) {
     const { data, error } = await supabaseUsuario.rpc(esBono ? 'crear_cobro_bono' : 'crear_cobro', {
       ...(esBono ? { p_bono_id: id } : { p_clase_id: id }),
       p_pedido: pedido,
-      p_metodo: metodoPago,
+      // En la base Google Pay es un pago con tarjeta; el botón pulsado se anota aparte (sql/122).
+      p_metodo: metodoPago === 'bizum' ? 'bizum' : 'tarjeta',
     })
     if (error && error.code === '23505') continue // pedido repetido
     if (error) {
@@ -103,6 +105,10 @@ export async function POST(request) {
   if (!totalCoincide(totalCentimos, cobro.importe_centimos)) {
     return NextResponse.json({ error: PRECIO_CAMBIADO }, { status: 409 })
   }
+
+  // Solo informativo: si falla no se para el pago.
+  const { error: errorBoton } = await supabaseAdmin.from('cobros').update({ boton_pago: metodoPago }).eq('pedido_redsys', cobro.pedido)
+  if (errorBoton) console.warn('No se ha anotado el botón de pago:', errorBoton.code)
 
   const sitio = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.ruleafit.com').replace(/\/$/, '')
   const formulario = crearPeticionPago(cfg, {

@@ -24,8 +24,8 @@ export type PeticionPago = {
   urlNotificacion: string
   urlOk: string
   urlKo: string
-  /** "tarjeta" (por defecto) o "bizum". */
-  metodo?: 'tarjeta' | 'bizum'
+  /** "tarjeta" (por defecto), "bizum" o "googlepay". */
+  metodo?: 'tarjeta' | 'bizum' | 'googlepay'
   /** Primer pago de una suscripción: pide al banco guardar la tarjeta para cobros periódicos (solo tarjeta). */
   guardarTarjeta?: boolean
 }
@@ -119,13 +119,14 @@ export function crearPeticionPago(cfg: ConfigRedsys, peticion: PeticionPago): Fo
     DS_MERCHANT_PRODUCTDESCRIPTION: CONCEPTO_COMERCIAL,
     DS_MERCHANT_CONSUMERLANGUAGE: IDIOMA_ESPANOL,
   }
-  // Bizum: "z". En el pago con tarjeta no se manda el parámetro, para que la página
+  // Botón directo: Bizum "z", Google Pay "xpay". En el pago con tarjeta no se manda el parámetro, para que la página
   // del banco ofrezca también lo que tenga activado el terminal (Google Pay, Apple Pay,
   // Bizum). Redsys no admite combinar "C" y "xpay". La suscripción va solo con tarjeta.
   if (peticion.metodo === 'bizum') parametros.DS_MERCHANT_PAYMETHODS = 'z'
+  else if (peticion.metodo === 'googlepay') parametros.DS_MERCHANT_PAYMETHODS = 'xpay'
   else if (peticion.guardarTarjeta) parametros.DS_MERCHANT_PAYMETHODS = 'C'
   if (peticion.guardarTarjeta) {
-    if (peticion.metodo === 'bizum') throw new Error('La suscripción solo se puede pagar con tarjeta')
+    if (peticion.metodo === 'bizum' || peticion.metodo === 'googlepay') throw new Error('La suscripción solo se puede pagar con tarjeta')
     // Credencial almacenada (COF): el titular la autoriza ahora y los cobros siguientes son recurrentes.
     parametros.DS_MERCHANT_IDENTIFIER = 'REQUIRED'
     parametros.DS_MERCHANT_COF_INI = 'S'

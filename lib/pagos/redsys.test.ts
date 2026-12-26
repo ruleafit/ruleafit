@@ -88,6 +88,13 @@ test('crearPeticionPago: campos, concepto RULEAFIT y firma coherente', () => {
   assert.equal(JSON.parse(Buffer.from(bizum.campos.Ds_MerchantParameters, 'base64').toString()).DS_MERCHANT_PAYMETHODS, 'z')
 })
 
+test('el botón de Google Pay pide solo Google Pay y no sirve para la suscripción', () => {
+  const datos = { pedido: '1234ABCD5678', importeCentimos: 100, urlNotificacion: 'a', urlOk: 'b', urlKo: 'c', metodo: 'googlepay' as const }
+  const f = crearPeticionPago(CFG, datos)
+  assert.equal(JSON.parse(Buffer.from(f.campos.Ds_MerchantParameters, 'base64').toString()).DS_MERCHANT_PAYMETHODS, 'xpay')
+  assert.throws(() => crearPeticionPago(CFG, { ...datos, guardarTarjeta: true }))
+})
+
 test('la suscripción solo se paga con tarjeta', () => {
   const f = crearPeticionPago(CFG, {
     pedido: '1234ABCD5678', importeCentimos: 4000, urlNotificacion: 'a', urlOk: 'b', urlKo: 'c', metodo: 'tarjeta', guardarTarjeta: true,

@@ -148,6 +148,10 @@ de Ruleafit es su comisión y Pro. **Nunca emitir autofacturas ni facturas por e
 por defecto), solo pueden iniciar pagos las cuentas de `pagos_cuentas_prueba`. Lo aplica la base al insertar en `cobros`
 y `pagos_pro`. Con la lista vacía no paga nadie. Para abrir a todos: `cobros_abiertos = true`.
 
+**Botones de pago directos:** Tarjeta, Bizum y Google Pay (`DS_MERCHANT_PAYMETHODS` `xpay`; no se enseña en iPhone ni iPad). En la
+base Google Pay es un pago con `metodo` tarjeta; el botón pulsado queda en `cobros.boton_pago` (`sql/122`). Apple Pay
+queda pendiente: solo se puede probar en real.
+
 ## 8. Checklist antes de activar pagos en Producción (en este orden)
 
 ### A. Asesor legal y fiscal (puede cambiar el desarrollo)

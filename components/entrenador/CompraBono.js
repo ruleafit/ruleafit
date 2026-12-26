@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { iniciarPago } from '../../lib/iniciarPago'
 import { formatearEuros } from '../../lib/pagos/dinero.ts'
+import { metodosDisponibles } from '../../lib/pagos/metodosPago.js'
 
 const boton = 'corte-btn bg-[#B5E600] px-4 py-2 text-sm font-bold text-[#1F2400] hover:bg-[#a3d100] disabled:opacity-60'
 
@@ -48,12 +49,11 @@ export default function CompraBono({ bono }) {
         <li>{bono.plazo_dias > 0 ? `Caduca a los ${bono.plazo_dias} días: las sesiones sin usar no se devuelven.` : 'No caduca.'}</li>
       </ul>
       <div className="mt-3 flex flex-wrap gap-2">
-        <button type="button" disabled={pagando} onClick={() => pagar('tarjeta')} className={boton}>
-          {pagando ? 'Abriendo el pago...' : 'Pagar con tarjeta'}
-        </button>
-        <button type="button" disabled={pagando} onClick={() => pagar('bizum')} className={boton}>
-          Pagar con Bizum
-        </button>
+        {metodosDisponibles().map(([valor, texto]) => (
+          <button key={valor} type="button" disabled={pagando} onClick={() => pagar(valor)} className={boton}>
+            {pagando && valor === 'tarjeta' ? 'Abriendo el pago...' : `Pagar con ${texto === 'Tarjeta' ? 'tarjeta' : texto}`}
+          </button>
+        ))}
         <button type="button" disabled={pagando} onClick={() => setAbierto(false)} className="px-3 py-2 text-sm font-semibold text-[#6B7355]">
           Volver
         </button>
