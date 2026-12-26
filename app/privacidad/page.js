@@ -91,6 +91,7 @@ export default function PoliticaPrivacidadPage() {
         <li><strong>Centros:</strong> la razón social, el CIF y el documento aportado se comprueban de la misma forma. Si se aprueba, se muestran públicamente la insignia y la razón social. El documento se elimina al resolverse la solicitud.</li>
         <li><strong>Titulaciones deportivas:</strong> desde que se envían, el nombre del título, la entidad y el año se muestran públicamente en el perfil y en las sesiones del Usuario como «Titulación declarada»; tras la revisión de una persona pasan a «Titulación acreditada». El documento solo lo ve el equipo de Ruleafit y no se muestra a otros usuarios. Se elimina si se rechaza, si el Usuario borra la titulación o si elimina su cuenta.</li>
         <li><strong>Denuncias de titulaciones:</strong> cualquier usuario con sesión iniciada puede enviar un informe sobre una titulación. Se guardan el informe, quién lo envía y los datos de la titulación denunciada para que el equipo de Ruleafit pueda comprobarla. La persona denunciada no tiene acceso a la denuncia ni a la identidad de quien la envía a través de la plataforma.</li>
+        <li><strong>Tarjeta guardada:</strong> solo si marcas «Guardar mi tarjeta» al pagar. El banco conserva la tarjeta; Ruleafit guarda una referencia que solo sirve en este comercio, la caducidad y, si el banco las envía, las cuatro últimas cifras. Puedes borrarla en «Mi cuenta» y se elimina al dar de baja la cuenta.</li>
       </ul>
 
       <h3 className={h3Class}>Base legal para el tratamiento de los datos personales</h3>

@@ -28,6 +28,10 @@ export type PeticionPago = {
   metodo?: 'tarjeta' | 'bizum' | 'googlepay'
   /** Primer pago de una suscripción: pide al banco guardar la tarjeta para cobros periódicos (solo tarjeta). */
   guardarTarjeta?: boolean
+  /** Reserva suelta: el usuario marca «guardar mi tarjeta» para no escribirla la próxima vez (sql/123). */
+  recordarTarjeta?: boolean
+  /** Reserva suelta con la tarjeta ya guardada: referencia del banco y operación original. */
+  tarjetaGuardada?: { identificador: string; cofTxnid?: string | null }
 }
 
 export type FormularioRedsys = {
@@ -133,6 +137,19 @@ export function crearPeticionPago(cfg: ConfigRedsys, peticion: PeticionPago): Fo
     parametros.DS_MERCHANT_COF_TYPE = 'R'
   }
 
+  // Pago por referencia con el cliente delante: COF tipo «C» (no es periódico). El banco pide la confirmación que toque.
+  if (peticion.recordarTarjeta || peticion.tarjetaGuardada) {
+    if ((peticion.metodo && peticion.metodo !== 'tarjeta') || peticion.guardarTarjeta) {
+      throw new Error('La tarjeta solo se puede guardar o usar al pagar con tarjeta')
+    }
+    parametros.DS_MERCHANT_PAYMETHODS = 'C'
+    parametros.DS_MERCHANT_COF_TYPE = 'C'
+    const guardada = peticion.tarjetaGuardada
+    parametros.DS_MERCHANT_IDENTIFIER = guardada ? guardada.identificador : 'REQUIRED'
+    parametros.DS_MERCHANT_COF_INI = guardada ? 'N' : 'S'
+    if (guardada?.cofTxnid) parametros.DS_MERCHANT_COF_TXNID = guardada.cofTxnid
+  }
+
   const parametrosBase64 = Buffer.from(JSON.stringify(parametros), 'utf8').toString('base64')
   return {
     url: cfg.urlPasarela,
@@ -160,6 +177,9 @@ export type NotificacionRedsys = {
   /** Referencia de la tarjeta guardada y operación original (solo si se pidió guardarTarjeta). */
   identificadorTarjeta: string | null
   cofTxnid: string | null
+  /** Caducidad (AAMM) y 4 últimas cifras de la tarjeta, si el banco las manda. */
+  caducidadTarjeta: string | null
+  ultimos4: string | null
 }
 
 function aBase64Estandar(valor: string): string {
@@ -190,6 +210,8 @@ export function verificarNotificacion(
     metodoBanco: null,
     identificadorTarjeta: null,
     cofTxnid: null,
+    caducidadTarjeta: null,
+    ultimos4: null,
   }
 
   const parametrosBase64 = entrada.Ds_MerchantParameters
@@ -241,6 +263,8 @@ export function verificarNotificacion(
     metodoBanco: metodo !== null && /^[A-Za-z0-9]{1,10}$/.test(metodo) ? metodo : null,
     identificadorTarjeta: buscar('Ds_Merchant_Identifier'),
     cofTxnid: buscar('Ds_Merchant_Cof_Txnid'),
+    caducidadTarjeta: buscar('Ds_ExpiryDate')?.match(/^\d{4}$/)?.[0] ?? null,
+    ultimos4: buscar('Ds_Card_Number')?.match(/\d{4}$/)?.[0] ?? null,
   }
 }
 

@@ -26,9 +26,9 @@ export async function POST(request) {
     return NextResponse.json({ error: 'Debes iniciar sesión para pagar.' }, { status: 401 })
   }
 
-  let claseId, bonoId, metodo, totalCentimos, enApp
+  let claseId, bonoId, metodo, totalCentimos, enApp, guardarTarjeta, usarGuardada
   try {
-    ;({ claseId, bonoId, metodo, totalCentimos, enApp } = await request.json())
+    ;({ claseId, bonoId, metodo, totalCentimos, enApp, guardarTarjeta, usarGuardada } = await request.json())
   } catch {
     return NextResponse.json({ error: 'Cuerpo no válido' }, { status: 400 })
   }
@@ -71,6 +71,19 @@ export async function POST(request) {
     return NextResponse.json({ error: PRECIO_CAMBIADO }, { status: 409 })
   }
 
+  // Tarjeta guardada (sql/123): se lee antes de crear el cobro, por el usuario del token y nunca por lo que diga el navegador.
+  let tarjetaGuardada
+  if (usarGuardada === true && metodoPago === 'tarjeta') {
+    const { data: auth } = await supabaseUsuario.auth.getUser(token)
+    const { data: guardada } = auth?.user
+      ? await supabaseAdmin.from('tarjetas_guardadas').select('identificador, cof_txnid').eq('usuario_id', auth.user.id).maybeSingle()
+      : { data: null }
+    if (!guardada) {
+      return NextResponse.json({ error: 'No encontramos tu tarjeta guardada. Elige «Otra tarjeta».' }, { status: 409 })
+    }
+    tarjetaGuardada = { identificador: guardada.identificador, cofTxnid: guardada.cof_txnid }
+  }
+
   // El pedido es aleatorio; si choca con otro (casi imposible) se reintenta.
   let cobro = null
   let errorCobro = null
@@ -110,6 +123,16 @@ export async function POST(request) {
   const { error: errorBoton } = await supabaseAdmin.from('cobros').update({ boton_pago: metodoPago }).eq('pedido_redsys', cobro.pedido)
   if (errorBoton) console.warn('No se ha anotado el botón de pago:', errorBoton.code)
 
+  // La casilla se anota en el cobro para que el aviso del banco sepa si debe conservar la referencia.
+  let recordarTarjeta = guardarTarjeta === true && metodoPago === 'tarjeta' && !tarjetaGuardada
+  if (recordarTarjeta) {
+    const { error } = await supabaseAdmin.from('cobros').update({ guardar_tarjeta: true }).eq('pedido_redsys', cobro.pedido)
+    if (error) {
+      console.warn('No se puede guardar la tarjeta:', error.code)
+      recordarTarjeta = false
+    }
+  }
+
   const sitio = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.ruleafit.com').replace(/\/$/, '')
   const formulario = crearPeticionPago(cfg, {
     pedido: cobro.pedido,
@@ -118,6 +141,8 @@ export async function POST(request) {
     urlOk: urlRetorno(sitio, esBono ? '/mis-reservas?pestana=bonos&pago=ok' : '/pagos/ok', enApp === true),
     urlKo: urlRetorno(sitio, '/pagos/ko', enApp === true),
     metodo: metodoPago,
+    recordarTarjeta,
+    tarjetaGuardada,
   })
 
   return NextResponse.json(formulario)

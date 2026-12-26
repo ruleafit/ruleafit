@@ -3,6 +3,7 @@
 import { formatearEuros } from '../../lib/pagos/dinero.ts'
 import { metodosDisponibles } from '../../lib/pagos/metodosPago.js'
 import AvisoPlazoCancelacion from '../AvisoPlazoCancelacion'
+import OpcionTarjeta from './OpcionTarjeta'
 
 function Linea({ etiqueta, valor, fuerte = false }) {
   return (
@@ -17,7 +18,7 @@ function Linea({ etiqueta, valor, fuerte = false }) {
 
 // Desglose del precio final antes de pagar. desglose = calcularDesglose() (lib/pagos/dinero.ts), la misma función que
 // usa el servidor para comprobar el total. Aquí no se calcula nada.
-export default function DesglosePago({ clase, desglose, pagando, metodo, onMetodo, onConfirmar, onVolver }) {
+export default function DesglosePago({ clase, desglose, pagando, metodo, onMetodo, tarjeta, onTarjeta, onConfirmar, onVolver }) {
   return (
     <div role="group" aria-label="Desglose del precio" className="w-full max-w-sm corte-card border border-[#B5E600] bg-white p-4 text-left shadow-sm">
       <p className="mb-2 text-sm font-bold text-[#1F2400]">Antes de pagar</p>
@@ -53,6 +54,7 @@ export default function DesglosePago({ clase, desglose, pagando, metodo, onMetod
             </label>
           ))}
         </div>
+        {metodo === 'tarjeta' && <OpcionTarjeta valor={tarjeta} onCambio={onTarjeta} />}
       </fieldset>
       <div className="mt-3 flex flex-col gap-2">
         <button

@@ -1,7 +1,8 @@
 'use client'
 
 import Link from 'next/link'
-import { History, User, ChartColumn, Lock, Bell, Share2, Receipt } from 'lucide-react'
+import { History, User, ChartColumn, Lock, Bell, Share2, Receipt, CreditCard } from 'lucide-react'
+import TarjetaCuenta from '../../components/cuenta/TarjetaCuenta'
 import EnlacePro from '../../components/cuenta/EnlacePro'
 import { supabase } from '../../lib/supabaseClient'
 import { calcularNivel, calcularRango } from '../../lib/niveles'
@@ -91,6 +92,12 @@ export default function CuentaPage() {
         {PAGOS_VISIBLES && (
           <BloqueDesplegable id="datos-fiscales" titulo="Datos fiscales y cobros" icono={Receipt}>
             <PerfilFiscal usuario={usuario} />
+          </BloqueDesplegable>
+        )}
+
+        {PAGOS_VISIBLES && (
+          <BloqueDesplegable id="tarjeta" titulo="Mi tarjeta" icono={CreditCard}>
+            <TarjetaCuenta />
           </BloqueDesplegable>
         )}
 

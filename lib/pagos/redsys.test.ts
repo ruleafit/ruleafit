@@ -247,3 +247,41 @@ test('devolución: un fallo de red es desconocido, nunca confirmada', async () =
   const ok = (async () => new Response(JSON.stringify(respuestaBanco('1446117555', '0900')))) as unknown as typeof fetch
   assert.equal((await solicitarDevolucion(CFG, { pedido: '1446117555', importeCentimos: 145 }, ok)).resultado, 'confirmada')
 })
+
+test('guardar la tarjeta y volver a usarla en una reserva (pago por referencia)', () => {
+  const cfg = { codigoComercio: '999008881', terminal: '1', claveSecreta: 'sq7HjrUOBfKmC576ILgskD5srU870gJ7', urlPasarela: 'https://sis-t.redsys.es:25443/sis/realizarPago' }
+  const base = { pedido: '1234ABCDEFGH', importeCentimos: 900, urlNotificacion: 'https://x/n', urlOk: 'https://x/ok', urlKo: 'https://x/ko' }
+  const leer = (f: { campos: { Ds_MerchantParameters: string } }) => JSON.parse(Buffer.from(f.campos.Ds_MerchantParameters, 'base64').toString('utf8'))
+
+  const primera = leer(crearPeticionPago(cfg, { ...base, recordarTarjeta: true }))
+  assert.equal(primera.DS_MERCHANT_IDENTIFIER, 'REQUIRED')
+  assert.equal(primera.DS_MERCHANT_COF_INI, 'S')
+  assert.equal(primera.DS_MERCHANT_COF_TYPE, 'C')
+
+  const siguiente = leer(crearPeticionPago(cfg, { ...base, tarjetaGuardada: { identificador: 'REF1', cofTxnid: 'TXN1' } }))
+  assert.equal(siguiente.DS_MERCHANT_IDENTIFIER, 'REF1')
+  assert.equal(siguiente.DS_MERCHANT_COF_INI, 'N')
+  assert.equal(siguiente.DS_MERCHANT_COF_TXNID, 'TXN1')
+  assert.equal(siguiente.DS_MERCHANT_DIRECTPAYMENT, undefined)
+
+  assert.throws(() => crearPeticionPago(cfg, { ...base, metodo: 'bizum', recordarTarjeta: true }))
+})
+
+test('guardar la tarjeta y volver a usarla en una reserva (pago por referencia)', () => {
+  const cfg = { codigoComercio: '999008881', terminal: '1', claveSecreta: 'sq7HjrUOBfKmC576ILgskD5srU870gJ7', urlPasarela: 'https://sis-t.redsys.es:25443/sis/realizarPago' }
+  const base = { pedido: '1234ABCDEFGH', importeCentimos: 900, urlNotificacion: 'https://x/n', urlOk: 'https://x/ok', urlKo: 'https://x/ko' }
+  const leer = (f: { campos: { Ds_MerchantParameters: string } }) => JSON.parse(Buffer.from(f.campos.Ds_MerchantParameters, 'base64').toString('utf8'))
+
+  const primera = leer(crearPeticionPago(cfg, { ...base, recordarTarjeta: true }))
+  assert.equal(primera.DS_MERCHANT_IDENTIFIER, 'REQUIRED')
+  assert.equal(primera.DS_MERCHANT_COF_INI, 'S')
+  assert.equal(primera.DS_MERCHANT_COF_TYPE, 'C')
+
+  const siguiente = leer(crearPeticionPago(cfg, { ...base, tarjetaGuardada: { identificador: 'REF1', cofTxnid: 'TXN1' } }))
+  assert.equal(siguiente.DS_MERCHANT_IDENTIFIER, 'REF1')
+  assert.equal(siguiente.DS_MERCHANT_COF_INI, 'N')
+  assert.equal(siguiente.DS_MERCHANT_COF_TXNID, 'TXN1')
+  assert.equal(siguiente.DS_MERCHANT_DIRECTPAYMENT, undefined)
+
+  assert.throws(() => crearPeticionPago(cfg, { ...base, metodo: 'bizum', recordarTarjeta: true }))
+})

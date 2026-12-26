@@ -313,3 +313,7 @@ recupera el uso.
 
 ## Reintentos de pago (sql/119)
 Cada intento lleva un número de pedido nuevo: Redsys rechaza uno repetido (SIS0051). El intento anterior queda «caducado». Si el banco confirma dos intentos de la misma compra, solo cuenta el primero (una plaza, un bono o un alta Pro) y el otro cobro queda en «requiere_reembolso».
+
+## Tarjeta guardada en reservas (sql/123)
+
+Pago por referencia de Redsys, solo en reservas de sesión pagadas con «Tarjeta» y solo si el usuario marca la casilla (nada viene marcado). La tarjeta la guarda el banco; `tarjetas_guardadas` conserva la referencia (solo servidor), una por usuario, y se guarda desde el aviso del banco de un pago autorizado. El usuario la borra en Mi cuenta (se borra nuestra referencia; no se anula en el banco). Comercia debe tener activado el pago por referencia en el terminal. Sin probar todavía con el banco.

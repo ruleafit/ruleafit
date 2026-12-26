@@ -82,6 +82,7 @@ export default function BotonReservar({ clase, onReservado, tamaño = 'normal', 
   // Desglose del precio final: se muestra SIEMPRE antes de ir al banco.
   const [desgloseAbierto, setDesgloseAbierto] = useState(false)
   const [metodoPago, setMetodoPago] = useState('tarjeta')
+  const [opcionTarjeta, setOpcionTarjeta] = useState({ usarGuardada: false, guardarTarjeta: false })
   // Con menos de 2 h para empezar, la reserva se podrá cancelar pero sin derecho a devolución: se pide una confirmación expresa.
   const [confirmandoTarde, setConfirmandoTarde] = useState(false)
   const [, setTic] = useState(0)
@@ -293,7 +294,7 @@ export default function BotonReservar({ clase, onReservado, tamaño = 'normal', 
     const respuesta = await fetch('/api/payments/crear', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${sesion.session?.access_token || ''}` },
-      body: JSON.stringify({ claseId: clase.id, metodo: metodoPago, totalCentimos: desglose.totalCentimos, enApp: esApp() }),
+      body: JSON.stringify({ claseId: clase.id, metodo: metodoPago, totalCentimos: desglose.totalCentimos, enApp: esApp(), ...opcionTarjeta }),
     }).catch(() => null)
     const datos = respuesta ? await respuesta.json().catch(() => ({})) : {}
     if (!respuesta || !respuesta.ok || !datos.url || !datos.campos) {
@@ -486,6 +487,8 @@ export default function BotonReservar({ clase, onReservado, tamaño = 'normal', 
             pagando={pagando}
             metodo={metodoPago}
             onMetodo={setMetodoPago}
+            tarjeta={opcionTarjeta}
+            onTarjeta={setOpcionTarjeta}
             onConfirmar={handlePagar}
             onVolver={() => {
               setDesgloseAbierto(false)
