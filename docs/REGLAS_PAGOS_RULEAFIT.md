@@ -317,3 +317,7 @@ Cada intento lleva un número de pedido nuevo: Redsys rechaza uno repetido (SIS0
 ## Tarjeta guardada en reservas (sql/123)
 
 Pago por referencia de Redsys, solo en reservas de sesión pagadas con «Tarjeta» y solo si el usuario marca la casilla (nada viene marcado). La tarjeta la guarda el banco; `tarjetas_guardadas` conserva la referencia (solo servidor), una por usuario, y se guarda desde el aviso del banco de un pago autorizado. El usuario la borra en Mi cuenta (se borra nuestra referencia; no se anula en el banco). Comercia debe tener activado el pago por referencia en el terminal. Sin probar todavía con el banco.
+
+## 14. Cobro como agente comercial del organizador (26/12/2026) · POR CONFIRMAR CON EL ASESOR
+
+Decisión del titular hasta que responda el asesor: Ruleafit actúa solo por el organizador (art. 4.b RDL 19/2018), vende y cobra en su nombre, y el pago libera al alumno. La retención hasta el corte es el calendario de pago con el organizador, no un depósito. Textos en `/aviso-legal#cobros`, `PerfilFiscal.js` (mandato `mandato-agente-2026-12`), `DesglosePago.js` y `CompraBono.js`. Sin saldo ni monedero entre organizadores. Consulta pendiente: retención, reclamaciones y bonos.

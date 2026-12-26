@@ -8,7 +8,7 @@ import { mensajeErrorGuardado } from '../../../../lib/pagos/errorGuardado.ts'
 const VERSION_TERMINOS = 'borrador-2026-10'
 // Mandato de cobro en nombre del organizador (modelo de intermediario). La columna acepta_autofactura_version conserva
 // su nombre antiguo; la versión indica qué texto se aceptó.
-const VERSION_AUTOFACTURA = 'mandato-borrador-2026-11'
+const VERSION_AUTOFACTURA = 'mandato-agente-2026-12'
 
 function error(mensaje, status = 400) {
   return NextResponse.json({ error: mensaje }, { status })
