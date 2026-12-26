@@ -40,12 +40,23 @@ export default function AvisoLegalPage() {
         Ruleafit es una plataforma en línea que pone en contacto a entrenadores independientes con personas interesadas en participar en sesiones de entrenamiento, ya sea al aire libre o en instalaciones, y de forma individual, en pareja o en grupo.
       </p>
       <p className={pClass}>
-        Ruleafit <strong>actúa exclusivamente como intermediario tecnológico</strong>. No presta el servicio deportivo, no emplea a los entrenadores ni mantiene con ellos relación laboral alguna. La sesión de entrenamiento se acuerda y se ejecuta entre el Usuario y el entrenador correspondiente, siendo este último el único responsable de su contenido, desarrollo, idoneidad, titulación y aseguramiento.
+        Ruleafit <strong>actúa exclusivamente como intermediario</strong>. No presta el servicio deportivo, no emplea a los entrenadores ni mantiene con ellos relación laboral alguna. La sesión de entrenamiento se acuerda y se ejecuta entre el Usuario y el entrenador correspondiente, siendo este último el único responsable de su contenido, desarrollo, idoneidad, titulación y aseguramiento.
       </p>
       {PAGOS_VISIBLES ? (
-        <p className={pClass}>
-          El precio de las sesiones de pago <strong>se abona a través de la plataforma</strong>, con tarjeta o Bizum, en la pasarela de pago de la entidad bancaria; Ruleafit no almacena los datos de la tarjeta. Ruleafit actúa como intermediaria en el cobro y descuenta del importe una comisión que asume el organizador. Las devoluciones se tramitan según las condiciones de cancelación que se muestran antes de pagar.
-        </p>
+        <div id="cobros">
+          <p className={pClass}>
+            El precio de las sesiones de pago <strong>se abona a través de la plataforma</strong>, con tarjeta o Bizum, en la pasarela de pago de la entidad bancaria; Ruleafit no almacena los datos de la tarjeta. Las devoluciones se tramitan según las condiciones de cancelación que se muestran antes de pagar.
+          </p>
+          <p className={pClass}>
+            <strong>Cobro en nombre del organizador.</strong> Cada organizador nombra a Ruleafit su agente comercial para promocionar sus sesiones y bonos, concluir su venta en su nombre y por su cuenta y cobrar su precio. Ruleafit no representa al alumno. El contrato de la sesión o del bono se celebra entre el organizador y el alumno, y el pago hecho a Ruleafit equivale al pago al organizador: el alumno queda libre de esa deuda.
+          </p>
+          <p className={pClass}>
+            <strong>Condiciones de cobro para organizadores.</strong> Las condiciones de precio, plazas, cancelación y devolución que se ofrecen al alumno son las condiciones de venta del organizador, y las devoluciones se hacen por su cuenta. Ruleafit descuenta su comisión, que asume el organizador, y le entrega el resto según el calendario pactado entre ambos: con corte los días 15 y último de cada mes, una vez transcurridas 48 horas desde la sesión (en los bonos, desde la compra y respetando el plazo de desistimiento). Ese calendario es una condición de pago entre el organizador y Ruleafit, no un depósito ni una garantía a favor del alumno.
+          </p>
+          <p className={pClass}>
+            Cada bono es de un solo organizador. No existe saldo ni monedero que pueda usarse con varios organizadores.
+          </p>
+        </div>
       ) : (
         <p className={pClass}>
           En la presente versión del Sitio Web <strong>no se realiza ningún cobro ni pago a través de la plataforma</strong>. El precio de la sesión, si lo hubiera, se abona directamente al entrenador fuera de la aplicación, según lo que ambas partes acuerden. Ruleafit no interviene en dicha transacción, no percibe comisión alguna y no gestiona reembolsos.

@@ -254,8 +254,9 @@ export default function PerfilFiscal({ usuario }) {
           <label className="flex items-start gap-2 text-sm text-[#1F2400]">
             <input type="checkbox" checked={f.aceptaAutofactura} onChange={cambia('aceptaAutofactura')} required className="mt-1" />
             <span>
-              Autorizo a Ruleafit a cobrar a mis alumnos en mi nombre y por mi cuenta, y a descontar su comisión
-              y acepto las condiciones para entrenadores.
+              Autorizo a Ruleafit a vender mis sesiones y bonos en mi nombre y por mi cuenta, como mi agente
+              comercial, a cobrar su precio y a descontar su comisión, y acepto las{' '}
+              <a href="/aviso-legal#cobros" target="_blank" rel="noopener" className="underline">condiciones de cobro para organizadores</a>.
             </span>
           </label>
           {motivos.length > 0 && (
