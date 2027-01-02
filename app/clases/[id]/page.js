@@ -11,7 +11,7 @@ import { estadoConfirmacionClase } from '../../../lib/confirmacionClase'
 import { claseYaPaso } from '../../../lib/ventanaEdicionClase'
 import { formatearFechaParaMostrar, formatearHoraParaMostrar } from '../../../lib/formatoFecha'
 import { PAGOS_VISIBLES } from '../../../lib/pagosVisibles'
-import { IMAGEN_POR_CATEGORIA, IMAGEN_POR_DEFECTO } from '../../../lib/imagenesCategoria'
+import { fotoDeClase, fotoPropiaVisible } from '../../../lib/fotoDeClase'
 import BotonReservar from '../../../components/BotonReservar'
 import BotonCopiarCoordenadas from '../../../components/BotonCopiarCoordenadas'
 import BotonCompartir from '../../../components/BotonCompartir'
@@ -56,8 +56,8 @@ function CampoDetalle({ etiqueta, valor }) {
   )
 }
 
-function CabeceraDetalle({ clase, destinoVolver }) {
-  const imagen = IMAGEN_POR_CATEGORIA[clase.categoria] || IMAGEN_POR_DEFECTO
+function CabeceraDetalle({ clase, destinoVolver, usuario }) {
+  const imagen = fotoDeClase(clase)
 
   return (
     <section className="relative isolate flex h-[260px] items-end overflow-hidden">
@@ -83,6 +83,19 @@ function CabeceraDetalle({ clase, destinoVolver }) {
         )}
         <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-4xl">{clase.titulo}</h1>
       </div>
+
+      {fotoPropiaVisible(clase) && (
+        <div className="absolute bottom-2 right-3 z-10 sm:right-6">
+          <BotonDenunciar
+            tipo="foto_sesion"
+            objetivoId={clase.id}
+            usuarioDenunciadoId={clase.trainer_id}
+            usuarioActual={usuario}
+            etiqueta="Denunciar foto"
+            className='inline-flex items-center gap-1 rounded bg-black/55 px-2 py-1 text-[11px] font-medium text-white backdrop-blur-sm hover:bg-black/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B5E600]'
+          />
+        </div>
+      )}
     </section>
   )
 }
@@ -171,7 +184,7 @@ function DetalleClaseContenido() {
         </div>
       )}
 
-      <CabeceraDetalle clase={clase} destinoVolver={destinoVolver} />
+      <CabeceraDetalle clase={clase} destinoVolver={destinoVolver} usuario={usuario} />
 
       <div className="mx-auto w-full max-w-2xl px-4 pb-28 pt-8 sm:px-6 sm:pb-10">
         {clase.perfiles?.username && (

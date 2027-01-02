@@ -89,8 +89,18 @@ export async function publicarSesion(c, setMensaje) {
 
   setMensaje('Publicando...')
 
+  // Foto propia (opcional): se sube ahora; si la publicación falla se borra.
+  let fotoPrep = null
+  try {
+    fotoPrep = await c.foto.prepararParaPublicar()
+  } catch (e) {
+    setMensaje(e.message || 'No se pudo subir la foto. Quítala o inténtalo de nuevo.')
+    return
+  }
+
   const { error } = await supabase.from('clases').insert({
     trainer_id: usuarioActual.id,
+    foto_url: fotoPrep.url,
     titulo,
     categoria,
     tipo_actividad: tipoActividad,
@@ -116,6 +126,7 @@ export async function publicarSesion(c, setMensaje) {
   })
 
   if (error) {
+    await fotoPrep.descartarSubida()
     setMensaje(
       error.message?.includes('demasiados envíos') || error.message?.includes('datos fiscales')
         ? error.message
@@ -124,6 +135,7 @@ export async function publicarSesion(c, setMensaje) {
   } else {
     setMensaje('Sesión publicada correctamente.')
     if (typeof window !== 'undefined') window.dispatchEvent(new Event('primera-accion'))
-    c.reiniciarTrasPublicar()
+    const favoritaFinal = await fotoPrep.confirmar()
+    c.reiniciarTrasPublicar(favoritaFinal)
   }
 }

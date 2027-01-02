@@ -82,6 +82,15 @@ export async function publicarSerie(c, previa, setMensaje) {
     fin: repFin,
   }
 
+  // Foto propia (opcional): una para toda la serie. Se sube ahora; si la serie falla se borra.
+  let fotoPrep = null
+  try {
+    fotoPrep = await c.foto.prepararParaPublicar()
+  } catch (e) {
+    setMensaje(e.message || 'No se pudo subir la foto. Quítala o inténtalo de nuevo.')
+    return
+  }
+
   const { data: respuesta, error } = await supabase.rpc('publicar_serie', {
     p_datos: {
       titulo,
@@ -107,13 +116,27 @@ export async function publicarSerie(c, previa, setMensaje) {
   })
 
   if (error) {
+    await fotoPrep.descartarSubida()
     const claro = /máximo|demasiadas|se acaba de publicar|solapan|repetidas|pasada|datos fiscales/i.test(error.message || '')
     setMensaje(claro ? error.message : 'No se ha podido publicar la serie. No se ha creado ninguna sesión. Revisa los datos e inténtalo de nuevo.')
     return
   }
 
+  // La foto va aparte (publicar_serie no la conoce): se fija en todas las sesiones recién creadas.
+  let avisoFoto = ''
+  if (fotoPrep.url && respuesta?.primera_id) {
+    const { error: errorFoto } = await supabase.rpc('fijar_foto_sesion', {
+      p_clase_id: respuesta.primera_id, p_alcance: 'toda_futura', p_url: fotoPrep.url,
+    })
+    if (errorFoto) {
+      await fotoPrep.descartarSubida()
+      avisoFoto = ' No se pudo poner la foto: puedes añadirla desde «Editar» en cada sesión.'
+    }
+  }
+
   const n = respuesta?.creadas ?? sesiones.length
-  setMensaje(`${n} ${n === 1 ? 'sesión publicada' : 'sesiones publicadas'} correctamente. Puedes gestionarlas en «Mis publicaciones».`)
+  setMensaje(`${n} ${n === 1 ? 'sesión publicada' : 'sesiones publicadas'} correctamente. Puedes gestionarlas en «Mis publicaciones».${avisoFoto}`)
   if (typeof window !== 'undefined') window.dispatchEvent(new Event('primera-accion'))
-  c.reiniciarTrasPublicar()
+  const favoritaFinal = avisoFoto ? undefined : await fotoPrep.confirmar()
+  c.reiniciarTrasPublicar(favoritaFinal)
 }

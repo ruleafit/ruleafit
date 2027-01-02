@@ -1,13 +1,14 @@
 'use client'
 
 import Link from 'next/link'
-import { IMAGEN_POR_CATEGORIA, IMAGEN_POR_DEFECTO } from '../../lib/imagenesCategoria'
+import { fotoDeClase, fotoPropiaVisible } from '../../lib/fotoDeClase'
 import { textoPlazas } from '../../lib/formatoPlazas'
 import { estadoConfirmacionClase } from '../../lib/confirmacionClase'
 import { formatearFechaParaMostrar, formatearHoraParaMostrar } from '../../lib/formatoFecha'
 import BotonReservar from '../BotonReservar'
 import BotonCopiarCoordenadas from '../BotonCopiarCoordenadas'
 import BotonCompartir from '../BotonCompartir'
+import BotonDenunciar from '../BotonDenunciar'
 import RevelarAlLlegar from '../RevelarAlLlegar'
 
 export default function TarjetaClase({ clase, indice, usuario, onReservado, onErrorCoordenadas }) {
@@ -16,7 +17,7 @@ export default function TarjetaClase({ clase, indice, usuario, onReservado, onEr
   const plazasMin = clase.plazas_min ?? 0
   const porcentajeOcupado = plazasMax > 0 ? Math.min((plazasOcupadas / plazasMax) * 100, 100) : 0
   const { pendienteConfirmacion } = estadoConfirmacionClase({ plazasMin, plazasOcupadas })
-  const imagenClase = IMAGEN_POR_CATEGORIA[clase.categoria] || IMAGEN_POR_DEFECTO
+  const imagenClase = fotoDeClase(clase)
   // Por sesión, no por usuario (Fase 5 de la unificación de
   // roles, 11 sept 2026): un mismo usuario puede organizar
   // esta sesión y ser participante en otra de la lista.
@@ -35,6 +36,18 @@ export default function TarjetaClase({ clase, indice, usuario, onReservado, onEr
         <div className="absolute right-3 top-3">
           <BotonCompartir clase={clase} />
         </div>
+        {fotoPropiaVisible(clase) && (
+          <div className="absolute bottom-3 right-3">
+            <BotonDenunciar
+              tipo="foto_sesion"
+              objetivoId={clase.id}
+              usuarioDenunciadoId={clase.trainer_id}
+              usuarioActual={usuario}
+              etiqueta="Denunciar foto"
+              className='inline-flex items-center gap-1 rounded bg-black/55 px-2 py-1 text-[11px] font-medium text-white backdrop-blur-sm hover:bg-black/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B5E600]'
+            />
+          </div>
+        )}
       </div>
 
       <div className="p-5">

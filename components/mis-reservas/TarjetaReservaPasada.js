@@ -1,14 +1,14 @@
 'use client'
 
 import Link from 'next/link'
-import { IMAGEN_POR_CATEGORIA, IMAGEN_POR_DEFECTO } from '../../lib/imagenesCategoria'
+import { fotoDeClase } from '../../lib/fotoDeClase'
 import { formatearFechaParaMostrar, formatearHoraParaMostrar } from '../../lib/formatoFecha'
 import RevelarAlLlegar from '../RevelarAlLlegar'
 import BotonReclamar from './BotonReclamar'
 
 export default function TarjetaReservaPasada({ reserva, indice, onReclamar }) {
   const clase = reserva.clases
-  const imagenClase = IMAGEN_POR_CATEGORIA[clase.categoria] || IMAGEN_POR_DEFECTO
+  const imagenClase = fotoDeClase(clase)
 
   return (
     <RevelarAlLlegar delayMs={Math.min(indice * 60, 240)}>

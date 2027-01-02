@@ -10,6 +10,8 @@ import BloqueNoEditable from './BloqueNoEditable'
 import BloqueUbicacionEditar from './BloqueUbicacionEditar'
 import { prepararUbicacionParaPublicar } from '../publicar/ubicacionPublicar'
 import BloqueSerieEditar from './BloqueSerieEditar'
+import BloqueFotoEditar from './BloqueFotoEditar'
+import { prepararFotoSesion, subirFotoSesion, borrarArchivosFotoSesion, fijarFotoSesion } from '../../lib/fotoSesion'
 import SelectorBonos from '../publicar/SelectorBonos'
 import { confirmarBonosSinSesiones } from '../publicar/avisoBonos'
 import { CATEGORIAS, NIVELES, botonPrimarioClass, botonSecundarioClass, tarjetaClass } from './constantes'
@@ -56,6 +58,12 @@ export default function FormularioEditarClase({ id, clase }) {
   const [duracion, setDuracion] = useState(clase.duracion != null ? String(clase.duracion) : '')
   const [bonosAdmitidos, setBonosAdmitidos] = useState(clase.bonos_admitidos ?? null)
   const [resultadoSerie, setResultadoSerie] = useState(null)
+  // Foto propia: nueva (blob + vista previa) o quitar la actual. Se sube/aplica al guardar.
+  const [fotoBlob, setFotoBlob] = useState(null)
+  const [fotoVista, setFotoVista] = useState(null)
+  const [fotoQuitar, setFotoQuitar] = useState(false)
+  const [fotoProcesando, setFotoProcesando] = useState(false)
+  const [fotoError, setFotoError] = useState('')
   const [guardando, setGuardando] = useState(false)
   const [mensaje, setMensaje] = useState('')
   // Ubicación (cambiarla es posible solo en sesiones sin reservas: lo decide el servidor al guardar).
@@ -86,10 +94,40 @@ export default function FormularioEditarClase({ id, clase }) {
     }) !== valoresInicialesJSON ||
     (esDeSerie && (precio !== (clase.precio != null ? String(clase.precio) : '') || duracion !== (clase.duracion != null ? String(clase.duracion) : ''))) ||
     ubicacionModificada
-  const formularioModificado = otrosCambios || bonosModificados || (esDeSerie && alcance !== 'solo_esta')
+  const fotoCambiada = !!fotoBlob || fotoQuitar
+  const formularioModificado = otrosCambios || bonosModificados || fotoCambiada || (esDeSerie && alcance !== 'solo_esta')
+
+  async function elegirFoto(archivo) {
+    if (!archivo) return
+    setFotoError('')
+    setFotoProcesando(true)
+    try {
+      const blob = await prepararFotoSesion(archivo)
+      setFotoBlob(blob)
+      setFotoVista(URL.createObjectURL(blob))
+      setFotoQuitar(false)
+    } catch (e) {
+      setFotoError(e.message || 'No se pudo usar esa foto.')
+    } finally {
+      setFotoProcesando(false)
+    }
+  }
+  function quitarFotoActual() {
+    setFotoBlob(null)
+    setFotoVista(null)
+    setFotoQuitar(true)
+    setFotoError('')
+  }
+  function deshacerFoto() {
+    setFotoBlob(null)
+    setFotoVista(null)
+    setFotoQuitar(false)
+    setFotoError('')
+  }
 
   async function handleGuardar(e, { parcialConfirmado = false } = {}) {
     e?.preventDefault?.()
+    if (fotoProcesando) return
 
     const plazasMinNum = Number(plazasMin)
     const plazasMaxNum = Number(plazasMax)
@@ -148,6 +186,27 @@ export default function FormularioEditarClase({ id, clase }) {
       }
     }
     setConfirmandoParcial(null)
+
+    // Foto propia: operación aparte (fijar_foto_sesion), con el mismo alcance que el resto de cambios.
+    if (fotoCambiada) {
+      let urlSubida = null
+      try {
+        if (fotoBlob) urlSubida = await subirFotoSesion(fotoBlob, clase.trainer_id)
+        await fijarFotoSesion(id, esDeSerie ? alcance : 'solo_esta', urlSubida)
+      } catch (e) {
+        if (urlSubida) await borrarArchivosFotoSesion([urlSubida])
+        setMensaje(e.message || 'No se pudo guardar la foto.')
+        setGuardando(false)
+        return
+      }
+      setFotoBlob(null)
+      setFotoVista(null)
+      setFotoQuitar(false)
+      if (!otrosCambios && !bonosModificados) {
+        router.push('/mis-clases')
+        return
+      }
+    }
 
     // Bonos admitidos (sql/113): operación aparte, con el mismo alcance.
     if (bonosModificados) {
@@ -285,11 +344,16 @@ export default function FormularioEditarClase({ id, clase }) {
           onCambio={alCambiarUbicacion}
           version={versionReservas}
         />
+        <BloqueFotoEditar
+          clase={clase}
+          esDeSerie={esDeSerie}
+          foto={{ vista: fotoVista, quitar: fotoQuitar, procesando: fotoProcesando, error: fotoError, elegir: elegirFoto, quitarFoto: quitarFotoActual, deshacer: deshacerFoto }}
+        />
         <BloqueNoEditable clase={clase} />
 
         <div className="flex flex-col gap-3">
-          <button type="submit" disabled={guardando || !formularioModificado} className={botonPrimarioClass}>
-            {guardando ? 'Guardando...' : 'Guardar cambios'}
+          <button type="submit" disabled={guardando || fotoProcesando || !formularioModificado} className={botonPrimarioClass}>
+            {fotoProcesando ? 'Preparando foto…' : guardando ? 'Guardando...' : 'Guardar cambios'}
           </button>
           <button
             type="button"

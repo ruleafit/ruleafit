@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js'
-import { IMAGEN_POR_CATEGORIA, IMAGEN_POR_DEFECTO } from '../../../lib/imagenesCategoria'
+import { fotoDeClase } from '../../../lib/fotoDeClase'
 import { formatearFechaParaMostrar } from '../../../lib/formatoFecha'
 
 // Vista previa al compartir el enlace de una sesión (WhatsApp, Telegram,
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }) {
     )
     const { data: clase } = await supabase
       .from('clases')
-      .select('titulo, ciudad, fecha, hora, categoria, tipo_actividad, precio')
+      .select('titulo, ciudad, fecha, hora, categoria, tipo_actividad, precio, foto_url, foto_oculta')
       .eq('id', id)
       .maybeSingle()
 
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }) {
     const precio = clase.precio != null ? (Number(clase.precio) === 0 ? 'Gratis' : `${clase.precio} €`) : ''
     const titulo = `${clase.titulo} · ${clase.ciudad}`
     const descripcion = [cuando, clase.tipo_actividad, precio].filter(Boolean).join(' · ')
-    const imagen = IMAGEN_POR_CATEGORIA[clase.categoria] || IMAGEN_POR_DEFECTO
+    const imagen = fotoDeClase(clase)
 
     return {
       title: titulo,

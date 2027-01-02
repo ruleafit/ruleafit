@@ -1,5 +1,6 @@
 'use client'
 
+import { borrarCarpetaFotosSesion } from '../lib/fotoSesion'
 import { useState } from 'react'
 import { supabase } from '../lib/supabaseClient'
 
@@ -22,6 +23,7 @@ export default function EliminarCuenta({ usuario }) {
 
     try {
       await supabase.storage.from('avatares').remove([`${usuario.id}/avatar.jpg`])
+      await borrarCarpetaFotosSesion(usuario.id).catch(() => {})
     } catch {
       // Si no hay foto o no se puede borrar, se sigue igualmente.
     }

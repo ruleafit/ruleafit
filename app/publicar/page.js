@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation'
 import { supabase } from '../../lib/supabaseClient'
 import CabeceraPublicar from '../../components/publicar/CabeceraPublicar'
 import BloqueQueVasADar from '../../components/publicar/BloqueQueVasADar'
+import BloqueFotoSesion from '../../components/publicar/BloqueFotoSesion'
 import BloqueCuando from '../../components/publicar/BloqueCuando'
 import BloqueDonde from '../../components/publicar/BloqueDonde'
 import BloquePlazasPrecio from '../../components/publicar/BloquePlazasPrecio'
@@ -22,6 +23,7 @@ function PublicarFormulario() {
   const [usuario, setUsuario] = useState(null)
   const [cargando, setCargando] = useState(true)
   const [mensaje, setMensaje] = useState('')
+  const [publicando, setPublicando] = useState(false)
   const campos = useFormularioPublicar(copiarId)
   const previa = useVistaPreviaSerie(campos)
   const numSesiones = previa.validacion.sesiones.length
@@ -35,10 +37,16 @@ function PublicarFormulario() {
     comprobarSesion()
   }, [])
 
-  function handlePublicar(e) {
+  async function handlePublicar(e) {
     e.preventDefault()
-    if (campos.repetir) return publicarSerie(campos, previa, setMensaje)
-    return publicarSesion(campos, setMensaje)
+    if (campos.foto.procesando || publicando) return
+    setPublicando(true)
+    try {
+      if (campos.repetir) return await publicarSerie(campos, previa, setMensaje)
+      return await publicarSesion(campos, setMensaje)
+    } finally {
+      setPublicando(false)
+    }
   }
 
   if (cargando) {
@@ -70,6 +78,7 @@ function PublicarFormulario() {
       <div className="mx-auto w-full max-w-2xl px-4 py-10 sm:px-6">
         <form onSubmit={handlePublicar} className="flex flex-col gap-6">
           <BloqueQueVasADar c={campos} />
+          <BloqueFotoSesion c={campos} />
           <BloqueCuando c={campos} previa={previa} />
           <BloqueDonde c={campos} />
           <BloquePlazasPrecio c={campos} />
@@ -88,10 +97,12 @@ function PublicarFormulario() {
 
           <button
             type="submit"
-            disabled={campos.repetir && (previa.validacion.errores.length > 0 || numSesiones === 0)}
+            disabled={campos.foto.procesando || publicando || (campos.repetir && (previa.validacion.errores.length > 0 || numSesiones === 0))}
             className={`${botonPrimarioClass} disabled:cursor-not-allowed disabled:opacity-60`}
           >
-            {campos.repetir
+            {campos.foto.procesando
+              ? 'Preparando foto…'
+              : campos.repetir
               ? numSesiones > 0
                 ? `Publicar ${numSesiones} ${numSesiones === 1 ? 'sesión' : 'sesiones'}`
                 : 'Publicar sesiones'

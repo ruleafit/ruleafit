@@ -14,6 +14,12 @@ const MOTIVOS = {
   otro: 'Otro motivo',
   titulacion_falsa: 'Titulación presuntamente falsa',
   datos_incorrectos: 'Datos de la titulación incorrectos',
+  foto_sexual: 'Foto: contenido sexual o desnudos',
+  foto_drogas: 'Foto: drogas',
+  foto_violenta: 'Foto: violencia o contenido ofensivo',
+  foto_menores: 'Foto: menores o personas sin su permiso',
+  foto_derechos: 'Foto: no es suya (derechos de autor)',
+  foto_otro: 'Foto: otro motivo',
 }
 
 // Aviso por correo al administrador cuando se crea una denuncia. Lo llama el
@@ -54,9 +60,9 @@ export async function POST(request) {
   if (d.tipo === 'titulacion') {
     objetivo = `titulación "${d.detalle}" de @${nombre(d.usuario_denunciado_id) || d.usuario_denunciado_id}`
   }
-  if (d.tipo === 'sesion') {
+  if (d.tipo === 'sesion' || d.tipo === 'foto_sesion') {
     const { data: clase } = await supabaseAdmin.from('clases').select('titulo, ciudad').eq('id', d.objetivo_id).maybeSingle()
-    objetivo = `sesión "${clase?.titulo || d.objetivo_id}"${clase?.ciudad ? ` (${clase.ciudad})` : ''}`
+    objetivo = `${d.tipo === 'foto_sesion' ? 'FOTO de la sesión' : 'sesión'} "${clase?.titulo || d.objetivo_id}"${clase?.ciudad ? ` (${clase.ciudad})` : ''}`
   }
 
   const fecha = new Date(d.created_at).toLocaleString('es-ES', { timeZone: 'Europe/Madrid' })
