@@ -22,7 +22,21 @@ const MOTIVOS_TITULACION = [
   ['otro', 'Otro motivo'],
 ]
 
-const TITULOS = { usuario: 'Denunciar usuario', sesion: 'Denunciar sesión', titulacion: 'Denunciar titulación' }
+const MOTIVOS_FOTO = [
+  ['foto_sexual', 'Contenido sexual o desnudos'],
+  ['foto_drogas', 'Drogas'],
+  ['foto_violenta', 'Violencia o contenido ofensivo'],
+  ['foto_menores', 'Menores o personas sin su permiso'],
+  ['foto_derechos', 'Foto que no es suya (derechos de autor)'],
+  ['foto_otro', 'Otro motivo'],
+]
+
+const TITULOS = {
+  usuario: 'Denunciar usuario',
+  sesion: 'Denunciar sesión',
+  titulacion: 'Denunciar titulación',
+  foto_sesion: 'Denunciar foto de la sesión',
+}
 
 // Denunciar una sesión (tipo "sesion"), a un usuario (tipo "usuario") o una
 // titulación (tipo "titulacion", sql/111: el informe es obligatorio). Lo
@@ -38,8 +52,10 @@ export default function BotonDenunciar({
   className = '',
 }) {
   const [abierto, setAbierto] = useState(false)
+  const esFoto = tipo === 'foto_sesion'
   const esTitulacion = tipo === 'titulacion'
-  const motivos = esTitulacion ? MOTIVOS_TITULACION : MOTIVOS
+  const informeObligatorio = esTitulacion || esFoto
+  const motivos = esFoto ? MOTIVOS_FOTO : esTitulacion ? MOTIVOS_TITULACION : MOTIVOS
   const [motivo, setMotivo] = useState(motivos[0][0])
   const [comentario, setComentario] = useState('')
   const [enviando, setEnviando] = useState(false)
@@ -69,8 +85,13 @@ export default function BotonDenunciar({
 
   async function enviar(e) {
     e.preventDefault()
-    if (esTitulacion && comentario.trim().length < 10) {
-      setResultado({ ok: false, texto: 'Explica qué ocurre con esta titulación (al menos 10 caracteres).' })
+    if (informeObligatorio && comentario.trim().length < 10) {
+      setResultado({
+        ok: false,
+        texto: esFoto
+          ? 'Explica por qué denuncias esta foto (al menos 10 caracteres).'
+          : 'Explica qué ocurre con esta titulación (al menos 10 caracteres).',
+      })
       return
     }
     setEnviando(true)
@@ -139,10 +160,19 @@ export default function BotonDenunciar({
               ) : (
                 <form onSubmit={enviar} className="flex flex-col gap-3">
                   <p className="text-sm text-[#6B7355]">
-                    {esTitulacion
+                    {esFoto
+                      ? 'Cuéntanos por qué esta foto no es adecuada. Si varias personas la denuncian, se oculta mientras la revisamos y la sesión sigue activa con la foto de su categoría.'
+                      : esTitulacion
                       ? 'Escribe tu informe. Lo revisaremos para comprobar la titulación; la persona denunciada no lo verá.'
                       : 'Cuéntanos qué ocurre. Revisaremos la denuncia y actuaremos si incumple las normas.'}
                   </p>
+                  {esFoto && (
+                    <p className="rounded-lg bg-[#F4F7E4] px-3 py-2 text-xs text-[#3D4A00]">
+                      Tu denuncia queda registrada con tu nombre de usuario, pero solo la verán los administradores de
+                      Ruleafit. El organizador de la sesión no sabrá quién ha denunciado. Denunciar sin motivo real puede
+                      tener consecuencias en tu cuenta.
+                    </p>
+                  )}
                   <div>
                     <label htmlFor="motivo-denuncia" className="mb-1 block text-sm font-medium text-[#1F2400]">
                       Motivo
@@ -160,7 +190,7 @@ export default function BotonDenunciar({
                   </div>
                   <div>
                     <label htmlFor="comentario-denuncia" className="mb-1 block text-sm font-medium text-[#1F2400]">
-                      {esTitulacion ? 'Informe (obligatorio)' : 'Detalles (opcional)'}
+                      {informeObligatorio ? (esFoto ? 'Motivo detallado (obligatorio)' : 'Informe (obligatorio)') : 'Detalles (opcional)'}
                     </label>
                     <textarea
                       id="comentario-denuncia"

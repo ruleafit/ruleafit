@@ -14,9 +14,15 @@ const MOTIVOS = {
   otro: 'Otro motivo',
   titulacion_falsa: 'Titulación presuntamente falsa',
   datos_incorrectos: 'Datos de la titulación incorrectos',
+  foto_sexual: 'Foto: contenido sexual o desnudos',
+  foto_drogas: 'Foto: drogas',
+  foto_violenta: 'Foto: violencia o contenido ofensivo',
+  foto_menores: 'Foto: menores o personas sin su permiso',
+  foto_derechos: 'Foto: no es suya (derechos de autor)',
+  foto_otro: 'Foto: otro motivo',
 }
 
-const TIPOS = { sesion: 'Sesión', usuario: 'Usuario', titulacion: 'Titulación de' }
+const TIPOS = { sesion: 'Sesión', usuario: 'Usuario', titulacion: 'Titulación de', foto_sesion: 'Foto de la sesión' }
 
 const COLOR_ESTADO = {
   pendiente: 'bg-[#FDECEA] text-red-800 border-red-200',
@@ -66,6 +72,20 @@ export default function DenunciasAdminPage() {
     if (respuesta?.ok) {
       setDenuncias((prev) => prev.map((d) => (d.id === id ? { ...d, estado } : d)))
     }
+  }
+
+  async function revisarFoto(d, accion) {
+    if (accion === 'retirar' && !window.confirm('¿Retirar esta foto? Se borrará y la sesión usará la foto de su categoría.')) return
+    setTrabajando(d.id)
+    const { data } = await supabase.auth.getSession()
+    const token = data.session?.access_token
+    const respuesta = await fetch('/api/admin/foto-sesion', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ clase_id: d.objetivo_id, accion }),
+    })
+    setTrabajando(null)
+    if (respuesta.ok) await cargar()
   }
 
   const visibles = denuncias.filter((d) => !soloPendientes || d.estado === 'pendiente')
@@ -122,7 +142,7 @@ export default function DenunciasAdminPage() {
 
             <p className="mt-2 text-sm text-[#1F2400]">
               <strong>{TIPOS[d.tipo]}:</strong>{' '}
-              {d.tipo === 'sesion' ? (
+              {d.tipo === 'sesion' || d.tipo === 'foto_sesion' ? (
                 d.sesion ? (
                   <Link href={`/clases/${d.objetivo_id}`} className="underline">
                     {d.sesion.titulo} ({d.sesion.ciudad})
@@ -136,10 +156,44 @@ export default function DenunciasAdminPage() {
                 'cuenta eliminada'
               )}
             </p>
-            {d.tipo === 'sesion' && d.denunciado_username && (
+            {(d.tipo === 'sesion' || d.tipo === 'foto_sesion') && d.denunciado_username && (
               <p className="text-sm text-[#6B7355]">Publicada por @{d.denunciado_username}</p>
             )}
             {d.tipo === 'titulacion' && <DenunciaTitulacion denuncia={d} />}
+            {d.tipo === 'foto_sesion' && d.foto_denunciada && (
+              <div className="mt-2">
+                <img src={d.foto_denunciada} alt="Foto denunciada" className="max-h-64 w-full rounded-lg border border-[#E2E6CF] object-cover" />
+                <p className="mt-1 text-xs text-[#6B7355]">
+                  {d.sesion?.foto_url !== d.foto_denunciada
+                    ? 'Esta foto ya no es la de la sesión.'
+                    : d.sesion?.foto_revisada
+                      ? 'Foto dada por buena.'
+                      : d.sesion?.foto_oculta
+                        ? 'Oculta al público hasta que la revises.'
+                        : 'Visible al público (aún sin 2 denuncias).'}
+                </p>
+                {d.estado === 'pendiente' && d.sesion?.foto_url === d.foto_denunciada && (
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      disabled={trabajando === d.id}
+                      onClick={() => revisarFoto(d, 'aprobar')}
+                      className="corte-tag border border-[#B5E600] bg-[#EDF5C9] px-3 py-1 text-xs font-bold text-[#3D4A00] disabled:opacity-60"
+                    >
+                      Dar por buena (volver a mostrar)
+                    </button>
+                    <button
+                      type="button"
+                      disabled={trabajando === d.id}
+                      onClick={() => revisarFoto(d, 'retirar')}
+                      className="corte-tag border border-red-300 bg-[#FDECEA] px-3 py-1 text-xs font-bold text-red-800 disabled:opacity-60"
+                    >
+                      Retirar foto
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
             <p className="mt-1 text-sm text-[#1F2400]"><strong>Motivo:</strong> {MOTIVOS[d.motivo] || d.motivo}</p>
             <p className="text-sm text-[#6B7355]">
               Denunciante: {d.denunciante_username ? `@${d.denunciante_username}` : 'cuenta eliminada'}

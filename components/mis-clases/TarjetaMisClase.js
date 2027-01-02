@@ -1,7 +1,7 @@
 'use client'
 
 import { CalendarClock, Users, CircleCheck } from 'lucide-react'
-import { IMAGEN_POR_CATEGORIA, IMAGEN_POR_DEFECTO } from '../../lib/imagenesCategoria'
+import { fotoDeClase } from '../../lib/fotoDeClase'
 import { textoPlazas } from '../../lib/formatoPlazas'
 import { estadoConfirmacionClase, textoFaltanParaConfirmar } from '../../lib/confirmacionClase'
 import { claseYaPaso } from '../../lib/ventanaEdicionClase'
@@ -20,7 +20,7 @@ export default function TarjetaMisClase({
   onCancelar,
 }) {
   const haPasado = claseYaPaso({ fecha: clase.clase_fecha, hora: clase.clase_hora })
-  const imagenClase = IMAGEN_POR_CATEGORIA[clase.categoria] || IMAGEN_POR_DEFECTO
+  const imagenClase = fotoDeClase(clase)
   const porcentajeOcupado =
     clase.plazas_max > 0 ? Math.min((clase.plazas_ocupadas / clase.plazas_max) * 100, 100) : 0
   const { tieneMinimo, pendienteConfirmacion, faltanParaConfirmar } = estadoConfirmacionClase({
@@ -45,6 +45,11 @@ export default function TarjetaMisClase({
             alt=""
             className={`h-full w-full object-cover ${atenuada ? 'opacity-80 grayscale' : ''}`}
           />
+          {clase.foto_oculta && (
+            <span className="absolute bottom-3 left-3 rounded bg-amber-100 px-2 py-1 text-xs font-semibold text-amber-800">
+              Tu foto está en revisión
+            </span>
+          )}
           {clase.estado === 'cancelada' ? (
             <span className="absolute left-3 top-3 corte-tag border border-red-300 bg-white/90 px-2.5 py-1 text-xs font-semibold text-red-700">
               Sesión cancelada

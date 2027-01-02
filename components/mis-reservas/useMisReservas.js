@@ -57,7 +57,7 @@ export default function useMisReservas() {
       const { data, error } = await supabase
         .from('reservas')
         .select(
-          'id, estado, cancelled_at, cancelada_por_entrenador, bono_cliente_id, clases(id, titulo, categoria, fecha, hora, duracion, ciudad, direccion, punto_encuentro, precio, plazas_max, plazas_min, plazas_ocupadas, trainer_id, perfiles(username))'
+          'id, estado, cancelled_at, cancelada_por_entrenador, bono_cliente_id, clases(id, titulo, categoria, fecha, hora, duracion, ciudad, direccion, punto_encuentro, precio, plazas_max, plazas_min, plazas_ocupadas, trainer_id, foto_url, foto_oculta, perfiles(username))'
         )
         .eq('cliente_id', usuario.id)
         .or('estado.eq.activa,and(estado.eq.cancelada,cancelada_por_entrenador.eq.true)')

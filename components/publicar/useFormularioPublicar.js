@@ -5,10 +5,12 @@ import { supabase } from '../../lib/supabaseClient'
 import { geocodificarInversa } from '../../lib/geocodificarInversa'
 import { crearUbicacion } from '../../lib/ubicacionSesion'
 import { CATEGORIAS, NIVELES, proponerFechaCopia } from './constantes'
+import useFotoPublicar from './useFotoPublicar'
 
 // Estado de todos los campos del formulario de publicar y precarga al copiar
 // una sesión. Devuelve cada valor con su setter.
 export default function useFormularioPublicar(copiarId) {
+  const foto = useFotoPublicar()
   const [titulo, setTitulo] = useState('')
   const [categoria, setCategoria] = useState(CATEGORIAS[0])
   const [tipoActividad, setTipoActividad] = useState('')
@@ -119,7 +121,8 @@ export default function useFormularioPublicar(copiarId) {
 
   // Tras publicar se vacían los campos (categoría y nivel se conservan para publicar otra seguida). La ubicación
   // también se vacía: la siguiente sesión debe elegir la suya (o una ubicación habitual) y no arrastrar datos antiguos.
-  function reiniciarTrasPublicar() {
+  function reiniciarTrasPublicar(favoritaFinal) {
+    foto.reiniciarTrasPublicar(favoritaFinal)
     setTitulo('')
     setTipoActividad('')
     setDireccion('')
@@ -153,7 +156,7 @@ export default function useFormularioPublicar(copiarId) {
     fecha, setFecha, hora, setHora, duracion, setDuracion, nivel, setNivel,
     precio, setPrecio, plazasMax, setPlazasMax, plazasMin, setPlazasMin,
     material, setMaterial, observaciones, setObservaciones,
-    bonosAdmitidos, setBonosAdmitidos,
+    bonosAdmitidos, setBonosAdmitidos, foto,
     fechaPropuesta, setFechaPropuesta, reiniciarTrasPublicar,
   }
 }

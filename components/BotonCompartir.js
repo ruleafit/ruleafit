@@ -56,7 +56,7 @@ export default function BotonCompartir({ clase: claseRecibida, variante = 'icono
     let cancelado = false
     supabase
       .from('clases')
-      .select('titulo, ciudad, direccion, fecha, hora, categoria, tipo_actividad, precio')
+      .select('titulo, ciudad, direccion, fecha, hora, categoria, tipo_actividad, precio, foto_url, foto_oculta')
       .eq('id', clase.id)
       .maybeSingle()
       .then(({ data }) => {

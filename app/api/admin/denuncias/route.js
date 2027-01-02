@@ -25,7 +25,7 @@ export async function GET(request) {
   const idsUsuarios = [
     ...new Set(denuncias.flatMap((d) => [d.denunciante_id, d.usuario_denunciado_id]).filter(Boolean)),
   ]
-  const idsSesiones = [...new Set(denuncias.filter((d) => d.tipo === 'sesion').map((d) => d.objetivo_id))]
+  const idsSesiones = [...new Set(denuncias.filter((d) => d.tipo === 'sesion' || d.tipo === 'foto_sesion').map((d) => d.objetivo_id))]
 
   const idsTitulos = [...new Set(denuncias.filter((d) => d.tipo === 'titulacion').map((d) => d.objetivo_id))]
 
@@ -34,7 +34,7 @@ export async function GET(request) {
       ? supabaseAdmin.from('perfiles').select('id, username').in('id', idsUsuarios)
       : { data: [] },
     idsSesiones.length
-      ? supabaseAdmin.from('clases').select('id, titulo, ciudad, fecha').in('id', idsSesiones)
+      ? supabaseAdmin.from('clases').select('id, titulo, ciudad, fecha, foto_url, foto_oculta, foto_revisada').in('id', idsSesiones)
       : { data: [] },
     idsTitulos.length
       ? supabaseAdmin.from('titulaciones').select('id, nombre, entidad, anio, estado').in('id', idsTitulos)
@@ -51,7 +51,7 @@ export async function GET(request) {
       ...d,
       denunciante_username: usernames.get(d.denunciante_id) || null,
       denunciado_username: usernames.get(d.usuario_denunciado_id) || null,
-      sesion: d.tipo === 'sesion' ? sesiones.get(d.objetivo_id) || null : null,
+      sesion: d.tipo === 'sesion' || d.tipo === 'foto_sesion' ? sesiones.get(d.objetivo_id) || null : null,
       titulacion: d.tipo === 'titulacion' ? titulaciones.get(d.objetivo_id) || null : null,
     })),
   })

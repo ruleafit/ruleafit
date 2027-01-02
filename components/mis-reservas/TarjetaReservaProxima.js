@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { CircleCheck } from 'lucide-react'
-import { IMAGEN_POR_CATEGORIA, IMAGEN_POR_DEFECTO } from '../../lib/imagenesCategoria'
+import { fotoDeClase } from '../../lib/fotoDeClase'
 import { estadoConfirmacionClase, textoFaltanParaConfirmar } from '../../lib/confirmacionClase'
 import { formatearFechaParaMostrar, formatearHoraParaMostrar } from '../../lib/formatoFecha'
 import RevelarAlLlegar from '../RevelarAlLlegar'
@@ -16,7 +16,7 @@ import { etiquetaCuentaAtras, tipoReserva } from './datos'
 export default function TarjetaReservaProxima({ reserva, indice, onCancelada, onReclamar, cambio, respondiendo, errorCambio, onResponder }) {
   const clase = reserva.clases
   const cuentaAtras = etiquetaCuentaAtras(clase.fecha)
-  const imagenClase = IMAGEN_POR_CATEGORIA[clase.categoria] || IMAGEN_POR_DEFECTO
+  const imagenClase = fotoDeClase(clase)
   const { pendienteConfirmacion, faltanParaConfirmar } = estadoConfirmacionClase({
     plazasMin: clase.plazas_min,
     plazasOcupadas: clase.plazas_ocupadas,
